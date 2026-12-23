@@ -1,0 +1,58 @@
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials.json
+credentials.*
+*secret*
+*token*
+.secrets/
+
+# Configuração MCP e IDE local
+mcp.json
+**/mcp.json
+.cursor/mcp.json
+.cursor/*.local.*
+.cursor/settings.json
+*.code-workspace
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+
+# Caches, logs e temporários
+*.log
+logs/
+.cache/
+.temp/
+.tmp/
+tmp/
+temp/
+.exp043/
+**/EXP043_TMP_*
+
+# Ambientes virtuais e dependências locais
+.venv/
+venv/
+env/
+node_modules/
+__pycache__/
+*.py[cod]
+.Python
+
+# Não ignorar componentes legítimos do framework:
+# .agents/skills/, .cursor/agents/, .cursor/rules/, AGENTS.md,
+# docs/, templates/, scripts/, tests/ e exemplos sem segredo.
