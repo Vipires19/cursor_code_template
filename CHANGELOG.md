@@ -4,6 +4,18 @@ O formato segue a ideia de [Keep a Changelog](https://keepachangelog.com/). Aind
 
 ## [Unreleased]
 
+### Fase 1 — Fundação do framework
+
+- Implementada a fundação: `AGENTS.md`, templates, `docs/DECISOES.md`, `scripts/validate_structure.py`, `tests/test_validate_structure.py`, `.cursor-code-version` `0.1.0` e esqueleto de `THIRD_PARTY_NOTICES.md`.
+- Preparados os diretórios `.agents/skills/`, `.cursor/agents/`, `.cursor/rules/`, `docs/trabalho/` e `docs/handoffs/`, com `.gitkeep` onde o catálogo permanece vazio.
+- `AGENTS.md` curto e independente de stack. Não referencia skills ou subagents como se já estivessem disponíveis. Não há rule permanente.
+- Validador estrutural em Python com biblioteca padrão. Catálogo vazio permitido. Sem instalação de dependência e sem acesso a serviço externo.
+- Testes automatizados da fundação: estrutura válida; arquivo obrigatório ausente; diretório obrigatório ausente; catálogo vazio; código de saída; validador sem modificar a árvore analisada.
+- Nenhum componente externo foi incorporado. Nenhum `LICENSE` foi criado. A V1 completa não foi declarada.
+- Distinguida fundação implementada de framework operacional completo. Skills, subagents e rules definitivas não foram criados.
+- Checkpoint G0: `de60dd526ec8aadf640748fa3d62de121156a179`. Checkpoint G1 não realizado. Fase 2 não iniciada. Nenhum push.
+- Validação de carregamento do `AGENTS.md` em sessão nova: pendente de confirmação humana na IDE.
+
 ### Encerramento da Fase 0 e autorização da Fase 1
 
 - A Fase 0.4.4 foi aprovada. A Fase 0 foi oficialmente encerrada.

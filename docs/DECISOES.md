@@ -1,0 +1,64 @@
+# Decisões
+
+Registro persistente das decisões do Cursor Code. Não substitui a arquitetura nem o roadmap.
+
+## 2026-12-24 — Encerramento da Fase 0 e autorização da Fase 1
+
+Origem: autorização humana. A Fase 0.4.4 foi aprovada. A Fase 0 foi oficialmente encerrada.
+
+| Decisão | Estado |
+|---|---|
+| Roadmap de implementação | aprovado |
+| Inventário de 17 skills e 4 subagents | confirmado |
+| Fallback dos subagents | agente principal com a skill pertinente |
+| Bloqueio de entregas por P0 e P1 | confirmado |
+| Experimento complementar C3 | adiado; não executar agora |
+| Licença própria | adiada; MIT permanece candidata; não criar `LICENSE` |
+| Checkpoint Git local G0 | autorizado e realizado |
+| Fase 1 | autorizada e executada neste ciclo |
+| Fase 2 | não autorizada |
+| Push | não autorizado |
+| Checkpoint G1 | somente após aceite humano da fundação |
+
+Hash do G0: `de60dd526ec8aadf640748fa3d62de121156a179`.
+
+## 2026-12-24 — Fundação da Fase 1
+
+A fundação cria `AGENTS.md`, templates, validador estrutural, testes, versão `0.1.0` e o esqueleto de notices.
+
+Nenhuma skill definitiva, nenhum subagent definitivo e nenhuma rule permanente foram criados.
+
+O catálogo vazio é válido nesta fase. Componentes futuros não são tratados como já disponíveis.
+
+`AGENTS.md` é política textual. Não é fronteira técnica de segurança.
+
+A validação de carregamento do `AGENTS.md` em sessão nova depende de confirmação humana na IDE.
+
+## 2026-12-24 — Aceite operacional da Fase 1 e autorização da Fase 2
+
+Origem: autorização humana. O responsável humano aceitou operacionalmente a fundação e autorizou o encerramento da Fase 1, o checkpoint Git local G1 e a implementação integral da Fase 2.
+
+Limitações registradas no aceite:
+
+- As validações automatizadas da fundação passaram, com seis testes aprovados.
+- A validação operacional na IDE apresentou comportamento coerente com o `AGENTS.md`: typo classificado como tarefa simples; ausência de planejamento formal; ausência de registro obrigatório em `TAREFA_ATUAL.md`; ausência de delegação; autonomia no escopo autorizado; validação proporcional com evidência observável; reconhecimento de que o catálogo de skills ainda estava vazio.
+- A primeira tentativa de verificar diretamente o contexto inicial foi bloqueada pelo provedor do modelo. A segunda tentativa apresentou comportamento operacional favorável.
+- Não se declara comprovação direta de carregamento automático do `AGENTS.md`, porque as operações de leitura dessa sessão não foram inspecionadas.
+- Aceitação operacional não equivale a APROVADO formal de carregamento do `AGENTS.md`.
+
+| Decisão | Estado |
+|---|---|
+| Encerramento da Fase 1 | autorizado |
+| Checkpoint Git local G1 | autorizado; sem push |
+| Fase 2 | autorizada após o G1 |
+| Fase 3 | não autorizada |
+| Checkpoint G2 | somente após aceite humano da Fase 2 |
+| Push | não autorizado |
+
+## Pendências que não viraram autorização
+
+- Publicação do repositório.
+- Decisão final da licença própria.
+- Uso padrão de subagents como revisão isolada.
+- Experimento C3.
+- Início da Fase 3.

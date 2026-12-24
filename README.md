@@ -2,7 +2,7 @@
 
 Harness modular, reutilizável e versionável de engenharia de software assistida por IA.
 
-Este repositório é a origem do framework. Ele ainda está em fundação documental. **Nenhum componente definitivo foi implementado.** O framework **ainda não está pronto para distribuição.**
+Este repositório é a origem do framework. A **fundação da Fase 1 está implementada**. Skills, subagents e rules definitivas **ainda não existem**. O framework **ainda não está operacional por completo** e **ainda não está pronto para distribuição.**
 
 ## Propósito
 
@@ -37,19 +37,21 @@ A proposta da v1 tem seis camadas. A dependência desce. A camada inferior não 
 5. **Ferramentas:** MCPs e comandos já existentes no consumidor; o framework não instala ferramenta.
 6. **Distribuição:** cópia manual controlada, depois da implementação e da validação.
 
-Layout aprovado para uso futuro, ainda **não criado** neste repositório:
+Layout da fundação, já criado neste repositório:
 
-- `.agents/skills/`
-- `.cursor/agents/`
-- `.cursor/rules/`
+- `.agents/skills/` (catálogo vazio nesta fase)
+- `.cursor/agents/` (catálogo vazio nesta fase)
+- `.cursor/rules/` (sem rule permanente)
 - `AGENTS.md`
-- `docs/`, `templates/`, `scripts/`
+- `docs/`, `templates/`, `scripts/`, `tests/`
+- `.cursor-code-version` (`0.1.0`)
+- `THIRD_PARTY_NOTICES.md`
 
 `.grok/`, `.claude/` e `.cursor/commands/` não fazem parte da arquitetura v1.
 
 Detalhes: [`docs/ARQUITETURA_CURSOR_CODE_V1.md`](docs/ARQUITETURA_CURSOR_CODE_V1.md).
 
-O plano incremental de implementação, a matriz de reaproveitamento dos 21 componentes e as fases estão em [`docs/ROADMAP_IMPLEMENTACAO_V1.md`](docs/ROADMAP_IMPLEMENTACAO_V1.md). A Fase 0.4.4 foi aprovada. A Fase 0 está encerrada. A implementação da fundação ainda não começou neste checkpoint documental.
+O plano incremental de implementação, a matriz de reaproveitamento dos 21 componentes e as fases estão em [`docs/ROADMAP_IMPLEMENTACAO_V1.md`](docs/ROADMAP_IMPLEMENTACAO_V1.md). A Fase 0.4.4 foi aprovada. A Fase 0 está encerrada. A Fase 1 implementou a fundação. A Fase 2 não foi iniciada.
 
 ## Modelo A de orquestração
 
@@ -59,7 +61,7 @@ Não há skill de orquestração, subagent orchestrator nem workflow programáti
 
 ## Inventário aprovado
 
-Escopo da v1, **ainda não implementado**: 17 skills e 4 subagents condicionais.
+Escopo da v1, **ainda não implementado**: 17 skills e 4 subagents condicionais. A fundação atual não inclui esses componentes.
 
 ### Skills CORE
 
@@ -157,19 +159,21 @@ O protocolo dos experimentos E1–E18 e dos complementares C1–C4 está em [`do
 
 ## Estágio atual
 
-A Fase 0 está oficialmente encerrada. A Fase 0.4.4 foi aprovada. O responsável humano autorizou o roadmap, o inventário de 17 skills e 4 subagents, o fallback dos subagents para o agente principal com a skill pertinente, o bloqueio de entregas por P0 e P1, o adiamento do experimento complementar C3, o adiamento da decisão sobre licença própria, o checkpoint Git local G0 e o início da Fase 1. A Fase 2 não foi autorizada.
-
-Este checkpoint G0 versiona a documentação da Fase 0. A implementação da fundação ainda não está neste commit.
+A Fase 0 está oficialmente encerrada. A Fase 1 implementou a fundação. A Fase 2 não foi iniciada. O checkpoint G1 não foi realizado e depende do aceite humano da fundação.
 
 Estado explícito:
 
-- nenhum skill, subagent, rule, `AGENTS.md`, template, script, instalador ou `LICENSE` definitivo foi criado neste checkpoint;
-- o framework ainda não está pronto para distribuição;
+- fundação presente: `AGENTS.md`, templates, `docs/DECISOES.md`, validador estrutural, testes, `.cursor-code-version` `0.1.0` e esqueleto de `THIRD_PARTY_NOTICES.md`;
+- nenhuma skill definitiva, nenhum subagent definitivo e nenhuma rule permanente foram criados;
+- o framework ainda não está operacional por completo e ainda não está pronto para distribuição;
 - os subagents permanecem condicionais; o isolamento técnico não foi comprovado; o fallback vigente é o agente principal com a skill pertinente;
 - P0 e P1 bloqueiam a entrega;
 - a eficácia do framework ainda não foi demonstrada;
 - a licença própria permanece pendente (MIT é recomendação, não decisão publicada);
-- C3 permanece adiado e não executado.
+- C3 permanece adiado e não executado;
+- o carregamento do `AGENTS.md` em sessão nova ainda depende de confirmação humana na IDE.
+
+Decisões registradas: [`docs/DECISOES.md`](docs/DECISOES.md).
 
 O laboratório é um repositório separado e descartável; ele não substitui este baseline.
 
@@ -213,6 +217,9 @@ O laboratório é um repositório separado e descartável; ele não substitui es
 | [`docs/validacao/E18.md`](docs/validacao/E18.md) | Consolidação do E18 |
 | [`docs/validacao/CONSOLIDACAO_VALIDACAO_EMPIRICA.md`](docs/validacao/CONSOLIDACAO_VALIDACAO_EMPIRICA.md) | Consolidação empírica E1–E18 |
 | [`docs/ROADMAP_IMPLEMENTACAO_V1.md`](docs/ROADMAP_IMPLEMENTACAO_V1.md) | Fase 0.4.4: roadmap, reaproveitamento e fases da V1 |
+| [`docs/DECISOES.md`](docs/DECISOES.md) | Decisões humanas e da fundação |
+| [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | Origem e classificação de componentes |
+| [`AGENTS.md`](AGENTS.md) | Política always-on da fundação |
 
 ## Licença
 
