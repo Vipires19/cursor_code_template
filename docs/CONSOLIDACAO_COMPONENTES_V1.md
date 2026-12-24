@@ -1047,3 +1047,49 @@ Somente após aprovação humana. A Fase 0.4.2 define a estrutura de arquivos. E
 ## Encerramento
 
 A Fase 0.4.1 está concluída no nível de consolidação. Nenhum componente foi instalado. Nenhum skill, subagent, rule ou `AGENTS.md` definitivo foi criado. O repositório externo permanece inalterado. A Fase 0.4.2 não foi iniciada. Aguardo aprovação.
+
+---
+
+## 21. Revisão da Fase 0.4.3.6
+
+Esta seção atualiza o inventário depois da validação empírica. O texto das seções 1 a 20 permanece o registro da Fase 0.4.1. A quantidade e a identidade dos 17 skills e 4 subagents **não** mudam. Qualquer mudança futura exige justificativa e aprovação humana.
+
+Nenhum componente definitivo foi criado nesta revisão.
+
+### 21.1 Inventário proposto, inalterado em identidade
+
+CORE: `task-planning`, `quality-gate`.
+
+DOMAIN: `session-handoff`, `architecture`, `database-design`, `api-design`, `code-review`, `systematic-debugging`, `test-design`, `secure-coding`, `security-review`, `threat-modeling`, `agent-security`, `frontend-design`, `accessibility`, `performance-engineering`, `observability`.
+
+CONDICIONAL: `architect-reviewer`, `code-reviewer`, `test-runner`, `security-reviewer`.
+
+Rules: nenhuma rule permanente obrigatória; `framework.mdc` só se o `AGENTS.md` não bastar em uso real.
+
+Templates: tarefa, handoff, delegação, quality-gate, ADR, threat-model, `agents-consumidor.md`.
+
+Scripts: validação estrutural futura; sem instalador.
+
+Documentação persistente: `TAREFA_ATUAL.md`, handoffs, `DECISOES.md`; auditorias só na origem.
+
+### 21.2 Contratos resumidos
+
+| Componente | Responsabilidade | Acionamento | Dependências | Entradas | Saídas | Limites | Validação futura |
+|---|---|---|---|---|---|---|---|
+| `task-planning` | plano e aceitação | vários passos; não em typo | `TAREFA_ATUAL.md` | pedido, restrições | plano no arquivo | não implementa | descoberta e gatilho das skills definitivas |
+| `quality-gate` | consolidar evidência | antes de concluir, se houver o que consolidar | comandos do projeto | evidências, diff | veredito e bloqueios | não escreve teste; não instala | E14 revalidado no componente definitivo |
+| `session-handoff` | apontar para a tarefa | manual | `TAREFA_ATUAL.md` | estado atual | handoff curto | não recopiar o plano | invocação manual |
+| skills DOMAIN | procedimento do tema | principal, por risco; gatilho automático não é garantia | `references/` seletivas | tarefa, diff | procedimento aplicado | não redefinir política | seletividade revalidada após E16 |
+| quatro subagents | revisão ou suíte futura | não no fluxo padrão atual | isolamento não comprovado | recorte, se um dia delegar | parecer; principal confere diff | sem isolamento presumido | nova validação de isolamento antes de uso padrão |
+| `AGENTS.md` | política always-on | carga da raiz | nenhum | — | orientação | não é enforcement | E4/E14 revalidados no texto definitivo |
+| rules | reforço local | glob, se necessário | consumidor | arquivos do glob | restrição local | sem duplicar `AGENTS.md` | só se criadas |
+
+Sobreposição evitada: revisão no principal com a skill, enquanto o subagent não for isolado. `quality-gate` consolida; `test-design` desenha teste; `code-review` revisa diff.
+
+### 21.3 Pendências empíricas após E1–E18
+
+A seção 17 listava experimentos então não executados. O estado atual está em `docs/validacao/CONSOLIDACAO_VALIDACAO_EMPIRICA.md`. Os quatro subagents permanecem CONDICIONAL. O fallback vigente é o agente principal com a skill correspondente.
+
+### 21.4 Encerramento da revisão
+
+Inventário 17 + 4 preservado e confirmado pelo responsável humano. Fallback dos subagents confirmado: agente principal com a skill pertinente. Componentes definitivos não criados neste checkpoint documental.
