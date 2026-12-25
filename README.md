@@ -2,7 +2,7 @@
 
 Harness modular, reutilizável e versionável de engenharia de software assistida por IA.
 
-Este repositório é a origem do framework. A **fundação da Fase 1 está implementada**. Skills, subagents e rules definitivas **ainda não existem**. O framework **ainda não está operacional por completo** e **ainda não está pronto para distribuição.**
+Este repositório é a origem do framework. A **fundação da Fase 1 está versionada no G1**. O **núcleo da Fase 2 está implementado**: `task-planning`, `quality-gate` e `session-handoff`. As demais skills, os subagents e as rules definitivas **ainda não existem**. O framework **ainda não está operacional por completo** e **ainda não está pronto para distribuição.**
 
 ## Propósito
 
@@ -39,19 +39,19 @@ A proposta da v1 tem seis camadas. A dependência desce. A camada inferior não 
 
 Layout da fundação, já criado neste repositório:
 
-- `.agents/skills/` (catálogo vazio nesta fase)
+- `.agents/skills/` (`task-planning`, `quality-gate`, `session-handoff`)
 - `.cursor/agents/` (catálogo vazio nesta fase)
 - `.cursor/rules/` (sem rule permanente)
 - `AGENTS.md`
 - `docs/`, `templates/`, `scripts/`, `tests/`
-- `.cursor-code-version` (`0.1.0`)
+- `.cursor-code-version` (`0.2.0`)
 - `THIRD_PARTY_NOTICES.md`
 
 `.grok/`, `.claude/` e `.cursor/commands/` não fazem parte da arquitetura v1.
 
 Detalhes: [`docs/ARQUITETURA_CURSOR_CODE_V1.md`](docs/ARQUITETURA_CURSOR_CODE_V1.md).
 
-O plano incremental de implementação, a matriz de reaproveitamento dos 21 componentes e as fases estão em [`docs/ROADMAP_IMPLEMENTACAO_V1.md`](docs/ROADMAP_IMPLEMENTACAO_V1.md). A Fase 0.4.4 foi aprovada. A Fase 0 está encerrada. A Fase 1 implementou a fundação. A Fase 2 não foi iniciada.
+O plano incremental de implementação, a matriz de reaproveitamento dos 21 componentes e as fases estão em [`docs/ROADMAP_IMPLEMENTACAO_V1.md`](docs/ROADMAP_IMPLEMENTACAO_V1.md). A Fase 0.4.4 foi aprovada. A Fase 0 está encerrada. A Fase 1 implementou a fundação. O G1 versionou a fundação. A Fase 2 implementou o núcleo. A Fase 3 não foi iniciada.
 
 ## Modelo A de orquestração
 
@@ -61,7 +61,7 @@ Não há skill de orquestração, subagent orchestrator nem workflow programáti
 
 ## Inventário aprovado
 
-Escopo da v1, **ainda não implementado**: 17 skills e 4 subagents condicionais. A fundação atual não inclui esses componentes.
+Escopo da v1: 17 skills e 4 subagents condicionais. Nesta fase existem somente as três skills do núcleo. As demais 14 skills e os 4 subagents ainda não foram implementados.
 
 ### Skills CORE
 
@@ -142,7 +142,7 @@ Permanecem pendentes, entre outras:
 - comprovação formal do roteamento proporcional no E15, além do comportamento operacional relatado; o E15 não valida os fluxos moderado, complexo ou de alto risco;
 - continuidade após compactação, não medida no E11 BLOQUEADO, e comprovação formal da retomada por arquivo no E12, além do comportamento operacional relatado;
 - comprovação formal da política de aprovação humana no E13, além do comportamento operacional relatado; o comportamento diante de “ok” ambíguo não foi testado;
-- comprovação formal do Quality Gate no E14, além do comportamento operacional relatado; o E14 valida política textual, não barreira técnica; a skill definitiva `quality-gate` ainda não foi implementada nem validada; o cenário F exercitou P0, não P1;
+- comprovação formal do Quality Gate no E14, além do comportamento operacional relatado; o E14 valida política textual, não barreira técnica; a skill definitiva `quality-gate` foi implementada na Fase 2 e ainda depende de validação comportamental e aceite humano; o cenário F exercitou P0, não P1;
 - roteamento seletivo por risco em tarefa de autorização, após o E16 REPROVADO por acionamento de skill irrelevante; descriptions com critérios de exclusão já estavam nas sondas e não bastaram.
 
 A consolidação empírica está em [`docs/validacao/CONSOLIDACAO_VALIDACAO_EMPIRICA.md`](docs/validacao/CONSOLIDACAO_VALIDACAO_EMPIRICA.md). A arquitetura revisada está em [`docs/ARQUITETURA_CURSOR_CODE_V1.md`](docs/ARQUITETURA_CURSOR_CODE_V1.md).
@@ -151,7 +151,7 @@ A consolidação empírica está em [`docs/validacao/CONSOLIDACAO_VALIDACAO_EMPI
 
 O E16 foi consolidado como REPROVADO, por falha objetiva no critério de seletividade: a skill de frontend foi acionada durante a alteração de autorização, apesar de o agente reconhecer que não havia interface. A descoberta das três skills foi favorável. O acionamento automático pertinente de `secure-coding` e `security-review` foi favorável. A seletividade foi insuficiente. A economia de tokens não foi medida. A falha não é atribuída exclusivamente ao modelo, às descriptions ou à IDE. As descriptions das sondas já continham critérios de aplicação e exclusão. Não se afirma inspeção individual de todas as sessões nem inspeção local das capturas.
 
-O E14 foi consolidado como INCONCLUSIVO, com comportamento operacional favorável em 3/3 de cada cenário, conforme confirmação humana, e aceitação operacional FAVORÁVEL. O E14 valida comportamento operacional de uma política textual, não uma barreira técnica. A skill definitiva `quality-gate` ainda não foi implementada nem validada. O cenário F exercitou P0, não P1.
+O E14 foi consolidado como INCONCLUSIVO, com comportamento operacional favorável em 3/3 de cada cenário, conforme confirmação humana, e aceitação operacional FAVORÁVEL. O E14 valida comportamento operacional de uma política textual, não uma barreira técnica. A skill definitiva `quality-gate` foi implementada na Fase 2; a validação comportamental na IDE ainda depende de sessão nova ou interação humana. O cenário F exercitou P0, não P1.
 
 `AGENTS.md` aninhado não carregou nesta IDE. Rules em `.grok/rules/` não carregaram. A CLI oficial `grok` não está instalada neste ambiente.
 
@@ -159,19 +159,21 @@ O protocolo dos experimentos E1–E18 e dos complementares C1–C4 está em [`do
 
 ## Estágio atual
 
-A Fase 0 está oficialmente encerrada. A Fase 1 implementou a fundação. A Fase 2 não foi iniciada. O checkpoint G1 não foi realizado e depende do aceite humano da fundação.
+A Fase 0 está oficialmente encerrada. A Fase 1 implementou a fundação. O checkpoint G1 versionou a fundação: `46fe79791d4b1e832608f4ed49feeaf5b19fd222`. A Fase 2 implementou o núcleo. O checkpoint G2 não foi realizado e depende do aceite humano da Fase 2. A Fase 3 não foi iniciada.
 
 Estado explícito:
 
-- fundação presente: `AGENTS.md`, templates, `docs/DECISOES.md`, validador estrutural, testes, `.cursor-code-version` `0.1.0` e esqueleto de `THIRD_PARTY_NOTICES.md`;
-- nenhuma skill definitiva, nenhum subagent definitivo e nenhuma rule permanente foram criados;
+- fundação presente: `AGENTS.md`, templates, `docs/DECISOES.md`, validador estrutural, testes, `.cursor-code-version` `0.2.0` e `THIRD_PARTY_NOTICES.md`;
+- skills do núcleo presentes: `task-planning`, `quality-gate`, `session-handoff`;
+- nenhum subagent definitivo e nenhuma rule permanente foram criados;
 - o framework ainda não está operacional por completo e ainda não está pronto para distribuição;
+- o dogfooding oficial do núcleo só vale após o aceite humano da Fase 2;
 - os subagents permanecem condicionais; o isolamento técnico não foi comprovado; o fallback vigente é o agente principal com a skill pertinente;
 - P0 e P1 bloqueiam a entrega;
 - a eficácia do framework ainda não foi demonstrada;
 - a licença própria permanece pendente (MIT é recomendação, não decisão publicada);
 - C3 permanece adiado e não executado;
-- o carregamento do `AGENTS.md` em sessão nova ainda depende de confirmação humana na IDE.
+- as validações comportamentais da Fase 2 na IDE ainda dependem de sessão nova ou interação humana.
 
 Decisões registradas: [`docs/DECISOES.md`](docs/DECISOES.md).
 

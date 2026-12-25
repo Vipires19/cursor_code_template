@@ -55,6 +55,14 @@ Limitações registradas no aceite:
 | Checkpoint G2 | somente após aceite humano da Fase 2 |
 | Push | não autorizado |
 
+Hash do G1: `46fe79791d4b1e832608f4ed49feeaf5b19fd222`.
+
+## 2026-12-24 — Implementação da Fase 2
+
+A Fase 2 implementa o núcleo: `task-planning`, `quality-gate` e `session-handoff`.
+
+O dogfooding oficial dessas skills permanece desabilitado até o aceite humano da Fase 2. G2 não foi realizado. A Fase 3 não foi iniciada.
+
 ## Pendências que não viraram autorização
 
 - Publicação do repositório.

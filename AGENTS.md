@@ -30,6 +30,8 @@ Não varra `docs/`. Não leia o README inteiro sem necessidade. Leia só o docum
 
 Carregue uma skill somente quando a tarefa pedir o procedimento dela e o arquivo existir em `.agents/skills/`. Não carregue skill por associação vaga. Se uma skill irrelevante for acionada, ignore o procedimento fora de escopo e siga a tarefa.
 
+Núcleo disponível: `task-planning`, `quality-gate`, `session-handoff`. Tarefa simples não carrega as três. Tarefa moderada ou complexa lê `task-planning` quando o plano for necessário. Quality gate crítico não depende só do gatilho automático. `session-handoff` é manual.
+
 Verificação crítica — autorização, evidência de conclusão e aprovação — não depende só do acionamento automático de skill.
 
 Não delegue tarefa simples. Não trate subagent como isolado. Enquanto o isolamento não estiver comprovado e o uso não for autorizado, a revisão e a execução da suíte ficam no agente principal, com o procedimento pertinente quando ele existir.

@@ -4,6 +4,20 @@ O formato segue a ideia de [Keep a Changelog](https://keepachangelog.com/). Aind
 
 ## [Unreleased]
 
+### Fase 2 — Núcleo operacional e context engineering
+
+- Implementadas as skills `task-planning`, `quality-gate` e `session-handoff` em `.agents/skills/<nome>/SKILL.md`.
+- `task-planning` consolida plano, requisitos e acompanhamento em `docs/trabalho/TAREFA_ATUAL.md`. Sem hooks, scripts, score 0–100 ou tracker paralelo.
+- `quality-gate` consolida evidência com estados APROVADO, REPROVADO, NÃO EXECUTADO, NÃO APLICÁVEL e BLOQUEADO. Sem instalação automática e sem `--fix`.
+- `session-handoff` ficou manual (`disable-model-invocation: true`), aponta para a tarefa e grava em `docs/handoffs/`. Sem scripts externos.
+- `AGENTS.md` recebeu integração mínima do núcleo, sem duplicar os procedimentos das skills.
+- Validador estrutural passou a exigir as três skills, frontmatter, nome, origem e ausência de componentes fora do escopo. A validação continua estrutural e não é parser YAML universal.
+- Testes automatizados cobrem núcleo válido, skill ausente, `SKILL.md` ausente, frontmatter ausente, nome incompatível, referência local inexistente, componente fora de escopo e regressões da fundação.
+- Versão avançada para `0.2.0`. A V1 completa não foi declarada. Nenhum `LICENSE` próprio foi criado.
+- Checkpoint G1: `46fe79791d4b1e832608f4ed49feeaf5b19fd222`. Checkpoint G2 não realizado. Fase 3 não iniciada. Nenhum push.
+- Validações comportamentais na IDE: pendentes de sessão nova ou interação humana. Dogfooding oficial do núcleo aguarda aceite da Fase 2.
+- Ajustes pontuais antes do aceite: `quality-gate` não grava resultado em `templates/quality-gate.md`; as três skills deixaram de declarar `license: MIT` para o arquivo inteiro; `task-planning` distingue tarefa encerrada, retomada e nova tarefa, sem sobrescrever tarefa ativa ou pendente.
+
 ### Fase 1 — Fundação do framework
 
 - Implementada a fundação: `AGENTS.md`, templates, `docs/DECISOES.md`, `scripts/validate_structure.py`, `tests/test_validate_structure.py`, `.cursor-code-version` `0.1.0` e esqueleto de `THIRD_PARTY_NOTICES.md`.
@@ -13,7 +27,7 @@ O formato segue a ideia de [Keep a Changelog](https://keepachangelog.com/). Aind
 - Testes automatizados da fundação: estrutura válida; arquivo obrigatório ausente; diretório obrigatório ausente; catálogo vazio; código de saída; validador sem modificar a árvore analisada.
 - Nenhum componente externo foi incorporado. Nenhum `LICENSE` foi criado. A V1 completa não foi declarada.
 - Distinguida fundação implementada de framework operacional completo. Skills, subagents e rules definitivas não foram criados.
-- Checkpoint G0: `de60dd526ec8aadf640748fa3d62de121156a179`. Checkpoint G1 não realizado. Fase 2 não iniciada. Nenhum push.
+- Checkpoint G0: `de60dd526ec8aadf640748fa3d62de121156a179`. O G1 foi autorizado depois, no aceite operacional da fundação. Nenhum push.
 - Validação de carregamento do `AGENTS.md` em sessão nova: pendente de confirmação humana na IDE.
 
 ### Encerramento da Fase 0 e autorização da Fase 1

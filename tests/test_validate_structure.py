@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes do validador estrutural da fundação.
+"""Testes do validador estrutural do núcleo.
 
 Usa fixtures temporárias. Não remove arquivos reais do repositório.
 """
@@ -40,6 +40,9 @@ REQUIRED_FILES = (
     ".agents/skills/.gitkeep",
     ".cursor/agents/.gitkeep",
     ".cursor/rules/.gitkeep",
+    ".agents/skills/task-planning/SKILL.md",
+    ".agents/skills/quality-gate/SKILL.md",
+    ".agents/skills/session-handoff/SKILL.md",
 )
 
 REQUIRED_DIRS = (
@@ -52,6 +55,9 @@ REQUIRED_DIRS = (
     "docs/handoffs",
     "scripts",
     "tests",
+    ".agents/skills/task-planning",
+    ".agents/skills/quality-gate",
+    ".agents/skills/session-handoff",
 )
 
 
@@ -59,6 +65,42 @@ def write_file(root: Path, relative: str, content: str) -> None:
     path = root / relative
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
+
+
+def skill_markdown(
+    name: str,
+    *,
+    disable_model_invocation: bool = False,
+    extra_body: str = "",
+    declared_name: str | None = None,
+    include_frontmatter: bool = True,
+    include_origin: bool = True,
+) -> str:
+    skill_name = declared_name if declared_name is not None else name
+    if not include_frontmatter:
+        return f"# {skill_name}\n\nSem frontmatter.\n"
+    lines = [
+        "---",
+        f"name: {skill_name}",
+        f"description: Skill de fixture {skill_name}.",
+    ]
+    if disable_model_invocation:
+        lines.append("disable-model-invocation: true")
+        lines.append("user-invocable: true")
+    lines.append("metadata:")
+    if include_origin:
+        lines.extend(
+            [
+                "  origin-repo: fixture",
+                '  origin-commit: "0000000"',
+                "  origin-paths: fixture",
+                "  origin-license: MIT",
+                "  reuse-class: CRIAR",
+                "  cursor-code-license: pending",
+            ]
+        )
+    lines.extend(["---", "", f"# {skill_name}", "", extra_body, ""])
+    return "\n".join(lines)
 
 
 def build_valid_fixture(root: Path) -> None:
@@ -69,7 +111,7 @@ def build_valid_fixture(root: Path) -> None:
         "README.md": "# Fixture\n",
         "CHANGELOG.md": "# Changelog\n",
         "THIRD_PARTY_NOTICES.md": "# Avisos\n",
-        ".cursor-code-version": "0.1.0\n",
+        ".cursor-code-version": "0.2.0\n",
         ".gitignore": "*.pyc\n",
         "templates/tarefa-atual.md": "# Tarefa\n",
         "templates/handoff.md": "# Handoff\n",
@@ -86,6 +128,18 @@ def build_valid_fixture(root: Path) -> None:
         ".agents/skills/.gitkeep": "",
         ".cursor/agents/.gitkeep": "",
         ".cursor/rules/.gitkeep": "",
+        ".agents/skills/task-planning/SKILL.md": skill_markdown(
+            "task-planning", extra_body="Use `templates/tarefa-atual.md`."
+        ),
+        ".agents/skills/quality-gate/SKILL.md": skill_markdown(
+            "quality-gate", extra_body="Use `templates/quality-gate.md`."
+        ),
+        ".agents/skills/session-handoff/SKILL.md": skill_markdown(
+            "session-handoff",
+            disable_model_invocation=True,
+            extra_body="Use `templates/handoff.md` e `docs/trabalho/TAREFA_ATUAL.md`.",
+        ),
+        "docs/trabalho/TAREFA_ATUAL.md": "# Tarefa atual\n",
     }
     for relative, content in contents.items():
         write_file(root, relative, content)
@@ -142,16 +196,14 @@ class ValidateStructureTests(unittest.TestCase):
         self.assertIn("REPROVADO", result.stdout)
         self.assertIn("docs/handoffs", result.stdout)
 
-    def test_empty_catalog_is_allowed(self) -> None:
-        skills = list((self.root / ".agents" / "skills").iterdir())
-        agents = list((self.root / ".cursor" / "agents").iterdir())
-        rules = list((self.root / ".cursor" / "rules").iterdir())
-        self.assertEqual([path.name for path in skills], [".gitkeep"])
-        self.assertEqual([path.name for path in agents], [".gitkeep"])
-        self.assertEqual([path.name for path in rules], [".gitkeep"])
+    def test_empty_catalog_is_rejected_in_phase_2(self) -> None:
+        shutil.rmtree(self.root / ".agents" / "skills" / "task-planning")
+        shutil.rmtree(self.root / ".agents" / "skills" / "quality-gate")
+        shutil.rmtree(self.root / ".agents" / "skills" / "session-handoff")
         result = run_validator(self.root)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("catálogo vazio: permitido", result.stdout)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("REPROVADO", result.stdout)
+        self.assertIn("task-planning", result.stdout)
 
     def test_validator_does_not_modify_analyzed_structure(self) -> None:
         before = fingerprint(self.root)
@@ -160,9 +212,79 @@ class ValidateStructureTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(before, after)
 
-    def test_repository_foundation_is_valid(self) -> None:
+    def test_repository_core_is_valid(self) -> None:
         result = run_validator(REPO_ROOT)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_missing_required_skill_exits_nonzero(self) -> None:
+        shutil.rmtree(self.root / ".agents" / "skills" / "quality-gate")
+        result = run_validator(self.root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("quality-gate", result.stdout)
+
+    def test_missing_skill_md_exits_nonzero(self) -> None:
+        (self.root / ".agents" / "skills" / "task-planning" / "SKILL.md").unlink()
+        result = run_validator(self.root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("SKILL.md ausente", result.stdout)
+
+    def test_missing_frontmatter_exits_nonzero(self) -> None:
+        write_file(
+            self.root,
+            ".agents/skills/task-planning/SKILL.md",
+            skill_markdown("task-planning", include_frontmatter=False),
+        )
+        result = run_validator(self.root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("frontmatter obrigatório ausente", result.stdout)
+
+    def test_name_mismatch_exits_nonzero(self) -> None:
+        write_file(
+            self.root,
+            ".agents/skills/task-planning/SKILL.md",
+            skill_markdown("task-planning", declared_name="planning"),
+        )
+        result = run_validator(self.root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("nome incompatível com diretório", result.stdout)
+
+    def test_missing_local_reference_exits_nonzero(self) -> None:
+        write_file(
+            self.root,
+            ".agents/skills/quality-gate/SKILL.md",
+            skill_markdown(
+                "quality-gate",
+                extra_body="Leia `templates/arquivo-inexistente.md`.",
+            ),
+        )
+        result = run_validator(self.root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("referência local inexistente", result.stdout)
+        self.assertIn("templates/arquivo-inexistente.md", result.stdout)
+
+    def test_out_of_scope_skill_exits_nonzero(self) -> None:
+        write_file(
+            self.root,
+            ".agents/skills/architecture/SKILL.md",
+            skill_markdown("architecture"),
+        )
+        result = run_validator(self.root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("fora do escopo", result.stdout)
+
+    def test_missing_origin_metadata_exits_nonzero(self) -> None:
+        write_file(
+            self.root,
+            ".agents/skills/session-handoff/SKILL.md",
+            skill_markdown(
+                "session-handoff",
+                disable_model_invocation=True,
+                include_origin=False,
+            ),
+        )
+        result = run_validator(self.root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("metadata de origem ausente", result.stdout)
 
 
 if __name__ == "__main__":
