@@ -49,6 +49,7 @@ SOFTWARE.
 | `task-planning` | Consolidado | `concise-planning`; `planning-with-files`; `ai-maestro/planning`; `requirements-clarity`; contribuição pontual de `brainstorming` | Origem MIT; `brainstorming` MIT, Copyright (c) 2025 Jesse Vincent. Skill: licença própria pendente | Versão atual mantida |
 | `quality-gate` | Consolidado | `verification-before-completion`; `lint-and-validate`; `test-detect` | Origem MIT. Skill: licença própria pendente | Versão atual mantida |
 | `session-handoff` | Adaptado | `session-handoff` | Origem MIT. Skill: licença própria pendente | Versão atual mantida |
+| `project-health-check` | Autoral, com referência de método | `cli-tool/components/skills/development/technical-debt-auditor/SKILL.md` | MIT geral, Copyright (c) 2025 Daniel (San) Ávila. Pasta sem `LICENSE` próprio. Skill do Cursor Code: licença própria pendente | Texto autoral. Sem cópia substancial. Sem heatmap, sem relatório da origem e sem score 0–100. O command homônimo não foi copiado |
 
 ### Aviso MIT — brainstorming
 
@@ -155,5 +156,8 @@ Não foi preenchido copyright Apache ausente na origem.
 | `k6-load-testing` | Sem `license` |
 | `ui-ux-designer` | CC-BY-4.0; texto não reutilizado |
 | `web-quality-audit` | Referenciada pelo original de `accessibility`; não instalada neste catálogo |
+| `technical-debt-auditor` | Referência de método de `project-health-check`; não instalada na 0.5.0 |
+| `deployment-procedures` | Não instalada na 0.5.0; a skill `architecture` ainda cita o nome |
+| Command `project-health-check` | Não adotado; mede entrega e time, com sintaxe de command |
 
 As versões autorais da Fase 3 de `architecture`, `database-design` e `api-design` foram preservadas no checkpoint `6e1e4d049c21fc511175ff8cca66e7f23e2f45f8` e substituídas pelos originais neste lote.

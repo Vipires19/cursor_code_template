@@ -4,7 +4,18 @@ O formato segue a ideia de [Keep a Changelog](https://keepachangelog.com/). Aind
 
 ## [Unreleased]
 
-## [0.4.2] - 2026-12-27
+## [0.5.0] - 2026-12-28
+
+### Diagnóstico de projeto existente
+
+- Nova skill autoral `project-health-check`. O agente principal diagnostica um projeto existente, registra achados com evidência e propõe roadmap priorizado, sem modificar a aplicação.
+- A skill reutiliza o catálogo instalado conforme a relevância. Não cria agent, não introduz orquestrador e não carrega todos os especialistas.
+- A abordagem de evidência, calibração e priorização referencia `technical-debt-auditor` no commit `51690ba21b6836720b2943f916703c399cfc338e`. A skill de origem não foi instalada e o texto não foi copiado. O command homônimo, voltado a métricas de entrega, não foi adotado. `deployment-procedures` permanece fora do catálogo.
+- Saída na conversa. Relatório Markdown somente com autorização. Sem pontuação de saúde de 0 a 100.
+- O diagnóstico não cria nem atualiza `docs/trabalho/TAREFA_ATUAL.md`, handoff ou relatório. Essa exceção ficou explícita em `AGENTS.md`, para não colidir com o registro de tarefa moderada.
+- Catálogo: 18 skills e 4 agents. Versão `0.5.0`. Sem commit neste registro. Sem push.
+- Licença própria continua pendente. A contribuição autoral não recebe MIT por este registro.
+- Validação da entrega: `python3 scripts/validate_structure.py` exit 0, APROVADO, 18 skills e 4 agents; `python3 -m unittest tests.test_validate_structure -v` exit 0, 17/17 OK; `git diff --check` exit 0.
 
 ### Limpeza documental
 

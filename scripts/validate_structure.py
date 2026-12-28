@@ -25,6 +25,7 @@ from pathlib import Path
 SKILL_CATALOG = (
     {"name": "task-planning", "disable_model_invocation": False, "authored": True},
     {"name": "quality-gate", "disable_model_invocation": False, "authored": True},
+    {"name": "project-health-check", "disable_model_invocation": False, "authored": True},
     {"name": "session-handoff", "disable_model_invocation": True, "authored": True},
     {"name": "architecture", "disable_model_invocation": False, "authored": False},
     {"name": "database-design", "disable_model_invocation": False, "authored": False},

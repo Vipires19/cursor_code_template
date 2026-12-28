@@ -36,6 +36,19 @@ Acionamento de agent: pedir a delegação pelo nome, com escopo, arquivos e o qu
 | Adaptações | Mantida a versão atual do núcleo |
 | Limitações | Não instala ferramenta; não executado não é aprovado |
 
+### `project-health-check`
+
+| Campo | Valor |
+|---|---|
+| Tipo | skill |
+| Finalidade | Diagnosticar projeto existente e propor roadmap priorizado, sem modificar a aplicação |
+| Quando utilizar | Pedido explícito de diagnóstico técnico abrangente, auditoria de saúde ou avaliação de projeto existente |
+| Como acionar | Nome no prompt, ou pedido explícito de diagnóstico de projeto existente |
+| Caminho | `.agents/skills/project-health-check/SKILL.md` |
+| Origem | Contribuição autoral. A abordagem de evidência, calibração e priorização referencia `cli-tool/components/skills/development/technical-debt-auditor/SKILL.md`, sem instalação e sem cópia substancial |
+| Adaptações | Severidade P0–P3; esforço pequeno, médio ou grande; saída na conversa; sem score 0–100 |
+| Limitações | Não carrega o catálogo inteiro; não delega todos os agents; não cria nem atualiza `TAREFA_ATUAL.md`, handoff ou relatório sem autorização; não instala `technical-debt-auditor` nem `deployment-procedures`; description não garante seletividade; não comprova eficácia do diagnóstico |
+
 ### `session-handoff`
 
 | Campo | Valor |
@@ -291,3 +304,6 @@ Acionamento de agent: pedir a delegação pelo nome, com escopo, arquivos e o qu
 - `langgraph`: Apache-2.0 declarado, sem `LICENSE` na pasta.
 - `fastapi-pro` e `nextjs-app-router-patterns`: licença comunitária não confirmada; o harness permanece agnóstico e usa Context7 mais o código do projeto.
 - `security-auditor`: auditoria ampla de compliance, menos adequada que `se-security-reviewer` para revisão de código.
+- `technical-debt-auditor`: referência de método para `project-health-check`; não instalada nesta versão.
+- `deployment-procedures`: não instalada nesta versão. Infraestrutura é lida dos arquivos existentes.
+- Command `project-health-check`: não adotado. Mede entrega e time e depende de sintaxe de command.

@@ -21,6 +21,7 @@ VALIDATOR = REPO_ROOT / "scripts" / "validate_structure.py"
 CATALOG_SKILLS = (
     "task-planning",
     "quality-gate",
+    "project-health-check",
     "session-handoff",
     "architecture",
     "database-design",
@@ -45,7 +46,9 @@ CATALOG_AGENTS = (
     "se-security-reviewer",
 )
 
-AUTHORED_SKILLS = frozenset({"task-planning", "quality-gate", "session-handoff"})
+AUTHORED_SKILLS = frozenset(
+    {"task-planning", "quality-gate", "project-health-check", "session-handoff"}
+)
 
 FOUNDATION_FILES = (
     "AGENTS.md",

@@ -5,7 +5,7 @@ Registro das decisões vigentes do Cursor Code. Não replica a arquitetura.
 | Decisão | Estado |
 |---|---|
 | Proposta atual | template reutilizável com skills e agents selecionados |
-| Inventário | 17 skills e 4 agents |
+| Inventário | 18 skills e 4 agents |
 | Execução | agente principal implementa, testa e confere o diff |
 | Skills | sob demanda; `description` não garante seletividade |
 | Subagents | condicionais; isolamento técnico não comprovado |

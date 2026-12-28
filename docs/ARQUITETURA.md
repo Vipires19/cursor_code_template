@@ -10,6 +10,8 @@ O Cursor Code é um template reutilizável de engenharia de software assistida p
 
 O agente principal orquestra e implementa. Ele compreende o pedido, investiga o código, pede aprovação quando couber, executa a mudança, roda a suíte do projeto e confere o diff.
 
+`project-health-check` entra só com pedido explícito de diagnóstico de projeto existente. Ela reutiliza skills e agents já instalados conforme a relevância. A execução permanece somente leitura: não altera a aplicação, não instala ferramenta e não cria orquestrador. Não cria nem atualiza `docs/trabalho/TAREFA_ATUAL.md`, handoff ou relatório. Relatório em arquivo exige autorização. A validação estrutural não comprova o diagnóstico.
+
 Skills entram sob demanda, em `.agents/skills/`. A `description` pode candidatar o uso. Isso não garante seletividade. Se uma skill irrelevante for acionada, o procedimento fora de escopo é ignorado.
 
 Subagents em `.cursor/agents/` são condicionais. Entram só com pedido explícito, escopo e restrição. Tarefa simples não delega. Delegação paralela não é o padrão. Depois de delegação relevante, o agente principal continua responsável pela implementação, pela suíte e pelo diff.

@@ -10,7 +10,7 @@ Classifique a tarefa pela complexidade e pelo risco. O risco prevalece sobre o t
 - Moderada: investigar; planejar se houver vários passos; aplicar o procedimento pertinente; implementar; validar.
 - Complexa ou de alto risco: investigar, planejar, avaliar impacto, pedir aprovação quando couber, implementar em incrementos, validar e revisar.
 
-Tarefa simples não exige `docs/trabalho/TAREFA_ATUAL.md`. Tarefa moderada, complexa, com risco médio ou alto, pausa, mais de uma sessão ou aprovação pendente registra o estado nesse arquivo.
+Tarefa simples não exige `docs/trabalho/TAREFA_ATUAL.md`. Tarefa moderada, complexa, com risco médio ou alto, pausa, mais de uma sessão ou aprovação pendente registra o estado nesse arquivo. Diagnóstico com `project-health-check` não cria nem atualiza esse arquivo, handoff ou relatório, salvo autorização explícita para o relatório.
 
 ## Fluxo
 
@@ -50,7 +50,7 @@ Carregue uma skill somente quando a tarefa pedir o procedimento dela e o arquivo
 
 Núcleo: `task-planning`, `quality-gate`, `session-handoff`. Tarefa simples não carrega as três. Tarefa moderada ou complexa lê `task-planning` quando o plano for necessário. Quality gate crítico não depende só do gatilho automático. `session-handoff` é manual.
 
-Desenho: `architecture`, `database-design`, `api-patterns`, `postgres-best-practices`. Qualidade: `code-reviewer`, `systematic-debugging`, `python-testing-patterns`, `javascript-testing-patterns`. Segurança: `security-best-practices`, `vulnerability-scanner`, `security-threat-model`. Interface e desempenho: `frontend-design`, `accessibility`, `performance-profiling`. Carregue só a pertinente. Consulte `CATALOGO.md` para finalidade e limites.
+Desenho: `architecture`, `database-design`, `api-patterns`, `postgres-best-practices`. Qualidade: `code-reviewer`, `systematic-debugging`, `python-testing-patterns`, `javascript-testing-patterns`. Segurança: `security-best-practices`, `vulnerability-scanner`, `security-threat-model`. Interface e desempenho: `frontend-design`, `accessibility`, `performance-profiling`. Diagnóstico de projeto existente: `project-health-check`, só com pedido explícito. Carregue só a pertinente. Consulte `CATALOGO.md` para finalidade e limites.
 
 Agents em `.cursor/agents/`: `architect-reviewer`, `code-reviewer`, `test-runner`, `se-security-reviewer`. Use sob demanda, com escopo explícito e contexto pertinente. Não delegue tarefa simples. Não dispare delegações paralelas por padrão. Não trate subagent como isolado. O agente principal continua responsável pela implementação, pela suíte e pela conferência do diff. Frontmatter, `tools` e `allowed-tools` não garantem restrição técnica.
 

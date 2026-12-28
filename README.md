@@ -9,7 +9,7 @@ Este repositório está preparado para uso local como ponto de partida. A licen�
 Harness em Markdown versionável, agnóstico de tecnologia. Não instala dependência, scanner nem MCP.
 
 - `AGENTS.md`: política always-on, curta.
-- `.agents/skills/`: 17 skills instaladas.
+- `.agents/skills/`: 18 skills instaladas.
 - `.cursor/agents/`: 4 agents sob demanda.
 - `templates/`: tarefa, handoff, delegação, quality gate, ADR, threat model e instruções do consumidor.
 - `CATALOGO.md`: inventário, acionamento, origem, adaptações e limitações.
@@ -41,6 +41,7 @@ Harness em Markdown versionável, agnóstico de tecnologia. Não instala depend�
 ## Como utilizar skills e agents
 
 - Skill: cite o nome no prompt, por exemplo `use api-patterns`. A `description` pode candidatar o uso; isso não garante seletividade.
+- `project-health-check`: diagnóstico de projeto existente, somente com pedido explícito. Não altera a aplicação.
 - `session-handoff`: somente pelo menu `/` ou pedido explícito.
 - Agent: peça a delegação pelo nome, com escopo, arquivos e proibição de alteração quando for revisão.
 - Tarefa simples não delega e não carrega o catálogo inteiro.
