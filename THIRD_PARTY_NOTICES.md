@@ -63,9 +63,17 @@ MIT License
 Copyright (c) 2025 Daniel (San) Ávila
 ```
 
+## Fase 3 — Arquitetura, banco de dados e API
+
+| Componente | Classe | Origem | Caminhos no commit `51690ba2` | Licença | Observação |
+|---|---|---|---|---|---|
+| `architecture` | Consolidado | `architecture`; critério de ADR de `architecture-decision-records` | `cli-tool/components/skills/development/architecture/`; `cli-tool/components/skills/development/architecture-decision-records/SKILL.md` | Origem: MIT geral; pastas sem `LICENSE` próprio. Skill V1: licença própria pendente | Leitura seletiva, simplicidade, trade-off e critério de ADR preservados. `allowed-tools` Claude, cinco templates longos e `docs/architecture/` não entram. Texto de integração é autoral. |
+| `database-design` | Adaptado | `database-design` | `cli-tool/components/skills/development/database-design/` | Origem: MIT geral; pasta sem `LICENSE` próprio. Skill V1: licença própria pendente | Schema, índice de desenho, migration expand/contract e recusa de default PostgreSQL preservados. `scripts/schema_validator.py` e `optimization.md` não entram. Independência de SQLAlchemy/Alembic é autoral. |
+| `api-design` | Adaptado | `api-patterns` | `cli-tool/components/skills/development/api-patterns/` | Origem: MIT geral; pasta sem `LICENSE` próprio. Skill V1: licença própria pendente | Mapa seletivo de estilo, contrato, erro, paginação, versão e auth preservado. `scripts/api_validator.py` não entra. `security-testing.md` virou critério de desenho, sem teste ofensivo. Nome `api-design` é o da V1. |
+
 ## Componentes previstos, ainda não incorporados
 
-As demais 14 skills e os 4 subagents da V1 ainda não existem neste repositório. Quando forem implementados, cada um entra nesta tabela com classe, origem, commit, caminhos e obrigações.
+As demais 11 skills e os 4 subagents da V1 ainda não existem neste repositório. Quando forem implementados, cada um entra nesta tabela com classe, origem, commit, caminhos e obrigações.
 
 Pendências que bloqueiam cópia literal, até nova verificação:
 

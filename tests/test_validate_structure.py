@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes do validador estrutural do núcleo.
+"""Testes do validador estrutural.
 
 Usa fixtures temporárias. Não remove arquivos reais do repositório.
 """
@@ -18,7 +18,16 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 VALIDATOR = REPO_ROOT / "scripts" / "validate_structure.py"
 
-REQUIRED_FILES = (
+CATALOG_SKILLS = (
+    "task-planning",
+    "quality-gate",
+    "session-handoff",
+    "architecture",
+    "database-design",
+    "api-design",
+)
+
+FOUNDATION_FILES = (
     "AGENTS.md",
     "README.md",
     "CHANGELOG.md",
@@ -40,12 +49,13 @@ REQUIRED_FILES = (
     ".agents/skills/.gitkeep",
     ".cursor/agents/.gitkeep",
     ".cursor/rules/.gitkeep",
-    ".agents/skills/task-planning/SKILL.md",
-    ".agents/skills/quality-gate/SKILL.md",
-    ".agents/skills/session-handoff/SKILL.md",
 )
 
-REQUIRED_DIRS = (
+REQUIRED_FILES = FOUNDATION_FILES + tuple(
+    f".agents/skills/{name}/SKILL.md" for name in CATALOG_SKILLS
+)
+
+FOUNDATION_DIRS = (
     ".agents/skills",
     ".cursor/agents",
     ".cursor/rules",
@@ -55,9 +65,10 @@ REQUIRED_DIRS = (
     "docs/handoffs",
     "scripts",
     "tests",
-    ".agents/skills/task-planning",
-    ".agents/skills/quality-gate",
-    ".agents/skills/session-handoff",
+)
+
+REQUIRED_DIRS = FOUNDATION_DIRS + tuple(
+    f".agents/skills/{name}" for name in CATALOG_SKILLS
 )
 
 
@@ -111,7 +122,7 @@ def build_valid_fixture(root: Path) -> None:
         "README.md": "# Fixture\n",
         "CHANGELOG.md": "# Changelog\n",
         "THIRD_PARTY_NOTICES.md": "# Avisos\n",
-        ".cursor-code-version": "0.2.0\n",
+        ".cursor-code-version": "0.3.0\n",
         ".gitignore": "*.pyc\n",
         "templates/tarefa-atual.md": "# Tarefa\n",
         "templates/handoff.md": "# Handoff\n",
@@ -138,6 +149,15 @@ def build_valid_fixture(root: Path) -> None:
             "session-handoff",
             disable_model_invocation=True,
             extra_body="Use `templates/handoff.md` e `docs/trabalho/TAREFA_ATUAL.md`.",
+        ),
+        ".agents/skills/architecture/SKILL.md": skill_markdown(
+            "architecture", extra_body="Use `templates/adr.md`."
+        ),
+        ".agents/skills/database-design/SKILL.md": skill_markdown(
+            "database-design", extra_body="Modele schema sem default de vendor."
+        ),
+        ".agents/skills/api-design/SKILL.md": skill_markdown(
+            "api-design", extra_body="Descreva o contrato."
         ),
         "docs/trabalho/TAREFA_ATUAL.md": "# Tarefa atual\n",
     }
@@ -196,14 +216,14 @@ class ValidateStructureTests(unittest.TestCase):
         self.assertIn("REPROVADO", result.stdout)
         self.assertIn("docs/handoffs", result.stdout)
 
-    def test_empty_catalog_is_rejected_in_phase_2(self) -> None:
-        shutil.rmtree(self.root / ".agents" / "skills" / "task-planning")
-        shutil.rmtree(self.root / ".agents" / "skills" / "quality-gate")
-        shutil.rmtree(self.root / ".agents" / "skills" / "session-handoff")
+    def test_empty_catalog_is_rejected_in_phase_3(self) -> None:
+        for name in CATALOG_SKILLS:
+            shutil.rmtree(self.root / ".agents" / "skills" / name)
         result = run_validator(self.root)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("REPROVADO", result.stdout)
         self.assertIn("task-planning", result.stdout)
+        self.assertIn("architecture", result.stdout)
 
     def test_validator_does_not_modify_analyzed_structure(self) -> None:
         before = fingerprint(self.root)
@@ -212,7 +232,7 @@ class ValidateStructureTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(before, after)
 
-    def test_repository_core_is_valid(self) -> None:
+    def test_repository_catalog_is_valid(self) -> None:
         result = run_validator(REPO_ROOT)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -221,6 +241,12 @@ class ValidateStructureTests(unittest.TestCase):
         result = run_validator(self.root)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("quality-gate", result.stdout)
+
+    def test_missing_phase_3_skill_exits_nonzero(self) -> None:
+        shutil.rmtree(self.root / ".agents" / "skills" / "api-design")
+        result = run_validator(self.root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("api-design", result.stdout)
 
     def test_missing_skill_md_exits_nonzero(self) -> None:
         (self.root / ".agents" / "skills" / "task-planning" / "SKILL.md").unlink()
@@ -241,8 +267,8 @@ class ValidateStructureTests(unittest.TestCase):
     def test_name_mismatch_exits_nonzero(self) -> None:
         write_file(
             self.root,
-            ".agents/skills/task-planning/SKILL.md",
-            skill_markdown("task-planning", declared_name="planning"),
+            ".agents/skills/architecture/SKILL.md",
+            skill_markdown("architecture", declared_name="architect"),
         )
         result = run_validator(self.root)
         self.assertNotEqual(result.returncode, 0)
@@ -251,22 +277,22 @@ class ValidateStructureTests(unittest.TestCase):
     def test_missing_local_reference_exits_nonzero(self) -> None:
         write_file(
             self.root,
-            ".agents/skills/quality-gate/SKILL.md",
+            ".agents/skills/database-design/SKILL.md",
             skill_markdown(
-                "quality-gate",
-                extra_body="Leia `templates/arquivo-inexistente.md`.",
+                "database-design",
+                extra_body="Leia `references/arquivo-inexistente.md`.",
             ),
         )
         result = run_validator(self.root)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("referência local inexistente", result.stdout)
-        self.assertIn("templates/arquivo-inexistente.md", result.stdout)
+        self.assertIn("references/arquivo-inexistente.md", result.stdout)
 
     def test_out_of_scope_skill_exits_nonzero(self) -> None:
         write_file(
             self.root,
-            ".agents/skills/architecture/SKILL.md",
-            skill_markdown("architecture"),
+            ".agents/skills/code-review/SKILL.md",
+            skill_markdown("code-review"),
         )
         result = run_validator(self.root)
         self.assertNotEqual(result.returncode, 0)
@@ -285,6 +311,12 @@ class ValidateStructureTests(unittest.TestCase):
         result = run_validator(self.root)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("metadata de origem ausente", result.stdout)
+
+    def test_phase_2_core_skill_still_required(self) -> None:
+        shutil.rmtree(self.root / ".agents" / "skills" / "session-handoff")
+        result = run_validator(self.root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("session-handoff", result.stdout)
 
 
 if __name__ == "__main__":

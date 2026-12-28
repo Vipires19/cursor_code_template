@@ -3,7 +3,8 @@
 
 Somente leitura. Sem dependências externas. Sem acesso a serviços.
 
-Fase 2: exige as três skills do núcleo. Não valida o catálogo futuro de 17 skills.
+Fase 3: exige as três skills do núcleo e as três skills de desenho.
+Não valida o catálogo futuro de 17 skills.
 
 Limites desta validação:
 - não é parser YAML universal;
@@ -22,7 +23,20 @@ import re
 import sys
 from pathlib import Path
 
-REQUIRED_FILES = (
+# Catálogo desta fase. Evoluir a tupla; não duplicar listas paralelas.
+SKILL_CATALOG = (
+    {"name": "task-planning", "disable_model_invocation": False},
+    {"name": "quality-gate", "disable_model_invocation": False},
+    {"name": "session-handoff", "disable_model_invocation": True},
+    {"name": "architecture", "disable_model_invocation": False},
+    {"name": "database-design", "disable_model_invocation": False},
+    {"name": "api-design", "disable_model_invocation": False},
+)
+
+CATALOG_SKILL_NAMES = tuple(item["name"] for item in SKILL_CATALOG)
+CORE_SKILLS = ("task-planning", "quality-gate", "session-handoff")
+
+FOUNDATION_FILES = (
     "AGENTS.md",
     "README.md",
     "CHANGELOG.md",
@@ -44,12 +58,9 @@ REQUIRED_FILES = (
     ".agents/skills/.gitkeep",
     ".cursor/agents/.gitkeep",
     ".cursor/rules/.gitkeep",
-    ".agents/skills/task-planning/SKILL.md",
-    ".agents/skills/quality-gate/SKILL.md",
-    ".agents/skills/session-handoff/SKILL.md",
 )
 
-REQUIRED_DIRS = (
+FOUNDATION_DIRS = (
     ".agents/skills",
     ".cursor/agents",
     ".cursor/rules",
@@ -59,18 +70,16 @@ REQUIRED_DIRS = (
     "docs/handoffs",
     "scripts",
     "tests",
-    ".agents/skills/task-planning",
-    ".agents/skills/quality-gate",
-    ".agents/skills/session-handoff",
 )
 
-CORE_SKILLS = (
-    "task-planning",
-    "quality-gate",
-    "session-handoff",
+REQUIRED_FILES = FOUNDATION_FILES + tuple(
+    f".agents/skills/{name}/SKILL.md" for name in CATALOG_SKILL_NAMES
+)
+REQUIRED_DIRS = FOUNDATION_DIRS + tuple(
+    f".agents/skills/{name}" for name in CATALOG_SKILL_NAMES
 )
 
-ALLOWED_SKILL_ENTRIES = frozenset({".gitkeep", *CORE_SKILLS})
+ALLOWED_SKILL_ENTRIES = frozenset({".gitkeep", *CATALOG_SKILL_NAMES})
 ALLOWED_AGENT_ENTRIES = frozenset({".gitkeep"})
 ALLOWED_RULE_ENTRIES = frozenset({".gitkeep"})
 
@@ -82,11 +91,12 @@ LOCAL_REF_PATTERN = re.compile(
 
 AGENTS_MD_MAX_LINES = 80
 VERSION_PATTERN_PREFIX = "0."
+PHASE_LABEL = "Fase 3"
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Valida a estrutura do núcleo do Cursor Code. Não modifica arquivos."
+        description="Valida a estrutura do Cursor Code nesta fase. Não modifica arquivos."
     )
     parser.add_argument(
         "--root",
@@ -99,6 +109,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def default_root() -> Path:
     return Path(__file__).resolve().parent.parent
+
+
+def catalog_entry(skill_name: str) -> dict[str, object] | None:
+    for item in SKILL_CATALOG:
+        if item["name"] == skill_name:
+            return item
+    return None
 
 
 def check_required_dirs(root: Path) -> list[str]:
@@ -232,11 +249,13 @@ def check_skill(root: Path, skill_name: str) -> list[str]:
             f"metadata deve declarar cursor-code-license: pending: {relative}"
         )
 
-    if skill_name == "session-handoff":
+    entry = catalog_entry(skill_name)
+    requires_manual = bool(entry and entry["disable_model_invocation"])
+    if requires_manual:
         disabled = frontmatter_value(frontmatter, "disable-model-invocation")
         if disabled != "true":
             errors.append(
-                "session-handoff deve declarar disable-model-invocation: true"
+                f"{skill_name} deve declarar disable-model-invocation: true"
             )
     elif frontmatter_has_key(frontmatter, "disable-model-invocation"):
         errors.append(
@@ -251,9 +270,9 @@ def check_skill(root: Path, skill_name: str) -> list[str]:
     return errors
 
 
-def check_core_skills(root: Path) -> list[str]:
+def check_catalog_skills(root: Path) -> list[str]:
     errors: list[str] = []
-    for skill_name in CORE_SKILLS:
+    for skill_name in CATALOG_SKILL_NAMES:
         errors.extend(check_skill(root, skill_name))
     return errors
 
@@ -264,17 +283,23 @@ def check_out_of_scope_catalog(root: Path) -> list[str]:
     if skills_dir.is_dir():
         for entry in sorted(skills_dir.iterdir(), key=lambda path: path.name):
             if entry.name not in ALLOWED_SKILL_ENTRIES:
-                errors.append(f"componente fora do escopo da Fase 2: .agents/skills/{entry.name}")
+                errors.append(
+                    f"componente fora do escopo da {PHASE_LABEL}: .agents/skills/{entry.name}"
+                )
     agents_dir = root / ".cursor" / "agents"
     if agents_dir.is_dir():
         for entry in sorted(agents_dir.iterdir(), key=lambda path: path.name):
             if entry.name not in ALLOWED_AGENT_ENTRIES:
-                errors.append(f"componente fora do escopo da Fase 2: .cursor/agents/{entry.name}")
+                errors.append(
+                    f"componente fora do escopo da {PHASE_LABEL}: .cursor/agents/{entry.name}"
+                )
     rules_dir = root / ".cursor" / "rules"
     if rules_dir.is_dir():
         for entry in sorted(rules_dir.iterdir(), key=lambda path: path.name):
             if entry.name not in ALLOWED_RULE_ENTRIES:
-                errors.append(f"componente fora do escopo da Fase 2: .cursor/rules/{entry.name}")
+                errors.append(
+                    f"componente fora do escopo da {PHASE_LABEL}: .cursor/rules/{entry.name}"
+                )
     return errors
 
 
@@ -288,7 +313,7 @@ def validate(root: Path) -> list[str]:
     errors.extend(check_required_files(root))
     errors.extend(check_agents_md(root))
     errors.extend(check_version(root))
-    errors.extend(check_core_skills(root))
+    errors.extend(check_catalog_skills(root))
     errors.extend(check_out_of_scope_catalog(root))
     return errors
 
@@ -304,7 +329,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print("APROVADO")
     print(f"raiz: {root.resolve()}")
-    print("núcleo: task-planning, quality-gate, session-handoff")
+    print("catálogo: " + ", ".join(CATALOG_SKILL_NAMES))
     print("limites: validação estrutural; não é parser YAML universal")
     return 0
 

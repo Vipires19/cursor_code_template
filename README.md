@@ -2,7 +2,7 @@
 
 Harness modular, reutilizável e versionável de engenharia de software assistida por IA.
 
-Este repositório é a origem do framework. A **fundação da Fase 1 está versionada no G1**. O **núcleo da Fase 2 está implementado**: `task-planning`, `quality-gate` e `session-handoff`. As demais skills, os subagents e as rules definitivas **ainda não existem**. O framework **ainda não está operacional por completo** e **ainda não está pronto para distribuição.**
+Este repositório é a origem do framework. A **fundação da Fase 1 está versionada no G1**. O **núcleo da Fase 2 está versionado no G2**. A **Fase 3 está implementada**: `architecture`, `database-design` e `api-design`. As demais skills, os subagents e as rules definitivas **ainda não existem**. O framework **ainda não está operacional por completo** e **ainda não está pronto para distribuição.**
 
 ## Propósito
 
@@ -39,19 +39,19 @@ A proposta da v1 tem seis camadas. A dependência desce. A camada inferior não 
 
 Layout da fundação, já criado neste repositório:
 
-- `.agents/skills/` (`task-planning`, `quality-gate`, `session-handoff`)
+- `.agents/skills/` (`task-planning`, `quality-gate`, `session-handoff`, `architecture`, `database-design`, `api-design`)
 - `.cursor/agents/` (catálogo vazio nesta fase)
 - `.cursor/rules/` (sem rule permanente)
 - `AGENTS.md`
 - `docs/`, `templates/`, `scripts/`, `tests/`
-- `.cursor-code-version` (`0.2.0`)
+- `.cursor-code-version` (`0.3.0`)
 - `THIRD_PARTY_NOTICES.md`
 
 `.grok/`, `.claude/` e `.cursor/commands/` não fazem parte da arquitetura v1.
 
 Detalhes: [`docs/ARQUITETURA_CURSOR_CODE_V1.md`](docs/ARQUITETURA_CURSOR_CODE_V1.md).
 
-O plano incremental de implementação, a matriz de reaproveitamento dos 21 componentes e as fases estão em [`docs/ROADMAP_IMPLEMENTACAO_V1.md`](docs/ROADMAP_IMPLEMENTACAO_V1.md). A Fase 0.4.4 foi aprovada. A Fase 0 está encerrada. A Fase 1 implementou a fundação. O G1 versionou a fundação. A Fase 2 implementou o núcleo. A Fase 3 não foi iniciada.
+O plano incremental de implementação, a matriz de reaproveitamento dos 21 componentes e as fases estão em [`docs/ROADMAP_IMPLEMENTACAO_V1.md`](docs/ROADMAP_IMPLEMENTACAO_V1.md). A Fase 0.4.4 foi aprovada. A Fase 0 está encerrada. A Fase 1 implementou a fundação. O G1 versionou a fundação. A Fase 2 implementou o núcleo. O G2 versionou o núcleo. A Fase 3 implementou arquitetura, banco e API. A Fase 4 não foi iniciada.
 
 ## Modelo A de orquestração
 
@@ -61,7 +61,7 @@ Não há skill de orquestração, subagent orchestrator nem workflow programáti
 
 ## Inventário aprovado
 
-Escopo da v1: 17 skills e 4 subagents condicionais. Nesta fase existem somente as três skills do núcleo. As demais 14 skills e os 4 subagents ainda não foram implementados.
+Escopo da v1: 17 skills e 4 subagents condicionais. Nesta fase existem as três skills do núcleo e as três skills de desenho. As demais 11 skills e os 4 subagents ainda não foram implementados.
 
 ### Skills CORE
 
@@ -159,21 +159,22 @@ O protocolo dos experimentos E1–E18 e dos complementares C1–C4 está em [`do
 
 ## Estágio atual
 
-A Fase 0 está oficialmente encerrada. A Fase 1 implementou a fundação. O checkpoint G1 versionou a fundação: `46fe79791d4b1e832608f4ed49feeaf5b19fd222`. A Fase 2 implementou o núcleo. O checkpoint G2 não foi realizado e depende do aceite humano da Fase 2. A Fase 3 não foi iniciada.
+A Fase 0 está oficialmente encerrada. A Fase 1 implementou a fundação. O checkpoint G1 versionou a fundação: `46fe79791d4b1e832608f4ed49feeaf5b19fd222`. A Fase 2 implementou o núcleo. O checkpoint G2 versionou o núcleo: `165d1f57210008c7d28c0ccc9f4d831383c61760`. A Fase 3 implementou `architecture`, `database-design` e `api-design`. O checkpoint G3 não foi realizado e depende do aceite humano da Fase 3. A Fase 4 não foi iniciada.
 
 Estado explícito:
 
-- fundação presente: `AGENTS.md`, templates, `docs/DECISOES.md`, validador estrutural, testes, `.cursor-code-version` `0.2.0` e `THIRD_PARTY_NOTICES.md`;
+- fundação presente: `AGENTS.md`, templates, `docs/DECISOES.md`, validador estrutural, testes, `.cursor-code-version` `0.3.0` e `THIRD_PARTY_NOTICES.md`;
 - skills do núcleo presentes: `task-planning`, `quality-gate`, `session-handoff`;
+- skills de desenho presentes: `architecture`, `database-design`, `api-design`;
 - nenhum subagent definitivo e nenhuma rule permanente foram criados;
 - o framework ainda não está operacional por completo e ainda não está pronto para distribuição;
-- o dogfooding oficial do núcleo só vale após o aceite humano da Fase 2;
+- o dogfooding oficial do núcleo está habilitado após o aceite humano da Fase 2;
 - os subagents permanecem condicionais; o isolamento técnico não foi comprovado; o fallback vigente é o agente principal com a skill pertinente;
 - P0 e P1 bloqueiam a entrega;
 - a eficácia do framework ainda não foi demonstrada;
 - a licença própria permanece pendente (MIT é recomendação, não decisão publicada);
 - C3 permanece adiado e não executado;
-- as validações comportamentais da Fase 2 na IDE ainda dependem de sessão nova ou interação humana.
+- as validações comportamentais da Fase 3 na IDE ainda dependem de sessão nova ou interação humana.
 
 Decisões registradas: [`docs/DECISOES.md`](docs/DECISOES.md).
 

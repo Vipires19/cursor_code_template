@@ -32,6 +32,8 @@ Carregue uma skill somente quando a tarefa pedir o procedimento dela e o arquivo
 
 Núcleo disponível: `task-planning`, `quality-gate`, `session-handoff`. Tarefa simples não carrega as três. Tarefa moderada ou complexa lê `task-planning` quando o plano for necessário. Quality gate crítico não depende só do gatilho automático. `session-handoff` é manual.
 
+Skills de desenho disponíveis: `architecture`, `database-design`, `api-design`. Carregue só a pertinente. Não as carregue juntas por associação. Tarefa simples não as exige.
+
 Verificação crítica — autorização, evidência de conclusão e aprovação — não depende só do acionamento automático de skill.
 
 Não delegue tarefa simples. Não trate subagent como isolado. Enquanto o isolamento não estiver comprovado e o uso não for autorizado, a revisão e a execução da suíte ficam no agente principal, com o procedimento pertinente quando ele existir.

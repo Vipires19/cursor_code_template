@@ -4,6 +4,19 @@ O formato segue a ideia de [Keep a Changelog](https://keepachangelog.com/). Aind
 
 ## [Unreleased]
 
+### Fase 3 — Arquitetura, banco de dados e API
+
+- Implementadas as skills `architecture`, `database-design` e `api-design` em `.agents/skills/<nome>/SKILL.md`.
+- `architecture` consolida decisão, trade-off e ADR seletivo. Sem DDD, Clean Architecture, microsserviços, hexagonal, event-driven, C4 ou Kubernetes como padrão. Sem subagent.
+- `database-design` adapta modelagem, integridade, índice de desenho e migration. Sem default de PostgreSQL, SQLAlchemy ou Alembic. Sem script externo. Sem acesso a produção.
+- `api-design` adapta `api-patterns`: contrato, validação, erro, paginação, idempotência, compatibilidade e authn/authz no desenho. Sem REST obrigatório. Sem teste ofensivo.
+- Referências seletivas entram só quando o procedimento pede o arquivo.
+- Validador estrutural passou a exigir as seis skills, com catálogo declarativo simples. Testes cobrem skills novas, regressões do núcleo e ausência de componente da Fase 4.
+- Versão avançada para `0.3.0`. A V1 completa não foi declarada. Nenhum `LICENSE` próprio foi criado.
+- Checkpoint G2: `165d1f57210008c7d28c0ccc9f4d831383c61760`. Checkpoint G3 não realizado. Fase 4 não iniciada. Nenhum push.
+- Validações comportamentais da Fase 3 na IDE: pendentes de sessão nova ou interação humana.
+- Revisão pontual após comportamento operacional favorável: `database-design` passou a tratar coexistência de aplicação e schema, proteção de novas gravações na migration e perda de escrita posterior em restore; `api-design` passou a distinguir 415, validação justificada e efeito colateral na idempotência; `database-design` e `api-design` passaram a ignorar procedimento fora de escopo. Sem G3. Sem Fase 4.
+
 ### Fase 2 — Núcleo operacional e context engineering
 
 - Implementadas as skills `task-planning`, `quality-gate` e `session-handoff` em `.agents/skills/<nome>/SKILL.md`.

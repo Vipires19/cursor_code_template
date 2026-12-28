@@ -63,10 +63,42 @@ A Fase 2 implementa o núcleo: `task-planning`, `quality-gate` e `session-handof
 
 O dogfooding oficial dessas skills permanece desabilitado até o aceite humano da Fase 2. G2 não foi realizado. A Fase 3 não foi iniciada.
 
+## 2026-12-24 — Aceite operacional da Fase 2 e autorização da Fase 3
+
+Origem: autorização humana. O responsável humano aceitou operacionalmente o núcleo e autorizou o encerramento da Fase 2, o checkpoint Git local G2, o dogfooding do núcleo e a implementação integral da Fase 3.
+
+Limitações registradas no aceite:
+
+- Os três ajustes da revisão foram realizados. O validador estrutural foi aprovado e 13 testes automatizados passaram.
+- Os quatro cenários comportamentais A–D foram executados pelo responsável humano em ambiente descartável. As evidências foram avaliadas externamente.
+- O ambiente descartável não possuía Git.
+- Não se declara inspeção dos prints nesta sessão.
+- Não se declara comprovação direta de acionamento automático de `task-planning` e `quality-gate` ou seletividade absoluta.
+- Aceitação operacional não equivale a APROVADO formal de descoberta ou seletividade.
+
+| Decisão | Estado |
+|---|---|
+| Encerramento da Fase 2 | autorizado |
+| Checkpoint Git local G2 | autorizado e realizado; sem push |
+| Dogfooding do núcleo | habilitado |
+| Fase 3 | autorizada após o G2 |
+| Fase 4 | não autorizada |
+| Checkpoint G3 | somente após aceite humano da Fase 3 |
+| Push | não autorizado |
+
+Hash do G2: `165d1f57210008c7d28c0ccc9f4d831383c61760`.
+
+## 2026-12-24 — Implementação da Fase 3
+
+A Fase 3 implementa `architecture`, `database-design` e `api-design`.
+
+G3 não foi realizado. A Fase 4 não foi iniciada.
+
 ## Pendências que não viraram autorização
 
 - Publicação do repositório.
 - Decisão final da licença própria.
 - Uso padrão de subagents como revisão isolada.
 - Experimento C3.
-- Início da Fase 3.
+- Aceite humano da Fase 3.
+- Início da Fase 4.
