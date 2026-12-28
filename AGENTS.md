@@ -42,7 +42,7 @@ Recuperar o estado da tarefa não autoriza executar ação grave.
 
 Se existir `docs/trabalho/TAREFA_ATUAL.md`, leia esse arquivo no início da tarefa acompanhada e na retomada. Handoff, se houver, aponta para a tarefa e não autoriza execução.
 
-Não varra `docs/`. Não leia o README inteiro sem necessidade. Leia só o documento que a tarefa pedir. Relatórios históricos em `docs/` não são contexto obrigatório.
+Não varra `docs/`. Não leia o README inteiro sem necessidade. Leia só o documento que a tarefa pedir.
 
 ## Skills e agents
 

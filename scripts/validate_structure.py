@@ -68,6 +68,7 @@ FOUNDATION_FILES = (
     "templates/threat-model.md",
     "templates/agents-consumidor.md",
     "docs/DECISOES.md",
+    "docs/ARQUITETURA.md",
     "docs/trabalho/.gitkeep",
     "docs/handoffs/.gitkeep",
     "scripts/validate_structure.py",
