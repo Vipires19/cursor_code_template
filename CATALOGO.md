@@ -151,7 +151,7 @@ Acionamento de agent: pedir a delegação pelo nome, com escopo, arquivos e o qu
 | Caminho | `.agents/skills/security-best-practices/` |
 | Origem | `cli-tool/components/skills/security/security-best-practices/` |
 | Adaptações | Cópia integral, com `LICENSE.txt` |
-| Limitações | Apache-2.0; copyright do apêndice incompleto; só linguagens suportadas |
+| Limitações | Apache-2.0; apêndice da origem permanece sem copyright preenchido; só linguagens suportadas |
 
 ### `vulnerability-scanner`
 
@@ -177,7 +177,7 @@ Acionamento de agent: pedir a delegação pelo nome, com escopo, arquivos e o qu
 | Caminho | `.agents/skills/security-threat-model/` |
 | Origem | `cli-tool/components/skills/security/security-threat-model/` |
 | Adaptações | Cópia integral, com `LICENSE.txt` |
-| Limitações | Grava `<nome>-threat-model.md`; `agents/openai.yaml` é residual; Apache-2.0 com copyright incompleto |
+| Limitações | Grava `<nome>-threat-model.md`; `agents/openai.yaml` é residual; Apache-2.0; apêndice da origem permanece sem copyright preenchido |
 
 ### `frontend-design`
 
@@ -190,7 +190,7 @@ Acionamento de agent: pedir a delegação pelo nome, com escopo, arquivos e o qu
 | Caminho | `.agents/skills/frontend-design/` |
 | Origem | `cli-tool/components/skills/creative-design/frontend-design/` |
 | Adaptações | Cópia integral, com `LICENSE.txt` |
-| Limitações | Texto enviesa identidade distinta; Apache-2.0 com copyright incompleto |
+| Limitações | Texto enviesa identidade distinta; Apache-2.0; `LICENSE.txt` da origem sem apêndice de copyright |
 
 ### `accessibility`
 
@@ -202,8 +202,8 @@ Acionamento de agent: pedir a delegação pelo nome, com escopo, arquivos e o qu
 | Como acionar | Nome no prompt, ou tarefa de interface |
 | Caminho | `.agents/skills/accessibility/` |
 | Origem | `cli-tool/components/skills/development/accessibility/` |
-| Adaptações | Removidos `npx lighthouse` e `npm install -g`; usar só ferramenta já existente |
-| Limitações | Permanece WCAG 2.1 do original |
+| Adaptações | Removidos `npx lighthouse` e `npm install -g`; usar só ferramenta já existente. Removida a referência local a `web-quality-audit`, skill ausente neste catálogo |
+| Limitações | Permanece WCAG 2.1 do original; `web-quality-audit` não está instalada |
 
 ### `performance-profiling`
 
@@ -256,7 +256,7 @@ Acionamento de agent: pedir a delegação pelo nome, com escopo, arquivos e o qu
 | Como acionar | Pedir delegação explícita com o diff e o que não alterar |
 | Caminho | `.cursor/agents/code-reviewer.md` |
 | Origem | `cli-tool/components/agents/development-tools/code-reviewer.md` |
-| Adaptações | Instrução explícita para não modificar código; preferir `AGENTS.md` se `CLAUDE.md` não existir |
+| Adaptações | Instrução explícita para não modificar código; preferir `AGENTS.md` se `CLAUDE.md` não existir. Escopo do diff cobre staged, unstaged, arquivos novos e o intervalo pedido, sem presumir `HEAD~1`. Segredo identificado por caminho e linha, sem imprimir valor. `npm audit`, `pip-audit` e `cargo audit` só com autorização |
 | Limitações | Original declara Write/Edit/Bash; isolamento não comprovado; conferir o diff |
 
 ### `test-runner`
@@ -269,8 +269,8 @@ Acionamento de agent: pedir a delegação pelo nome, com escopo, arquivos e o qu
 | Como acionar | Pedir delegação com o comando ou o recorte da suíte |
 | Caminho | `.cursor/agents/test-runner.md` |
 | Origem | `cli-tool/components/agents/development-team/test-runner.md` |
-| Adaptações | Removido `model: sonnet`; instrução para não editar código nem instalar dependência |
-| Limitações | Não instala ferramenta; o agente principal continua responsável pela evidência |
+| Adaptações | Removido `model: sonnet`; instrução para não editar código nem instalar dependência. Antes de integração ou E2E, confirmar ambiente de teste; sem banco de produção nem dado real; bloqueio se a segurança do ambiente não puder ser confirmada. Removida a afirmação de que o agent não tem `Write`/`Edit` |
+| Limitações | Não instala ferramenta; o agente principal continua responsável pela evidência; `tools` não é barreira técnica |
 
 ### `se-security-reviewer`
 
@@ -282,7 +282,7 @@ Acionamento de agent: pedir a delegação pelo nome, com escopo, arquivos e o qu
 | Como acionar | Pedir delegação explícita com escopo e proibição de alteração |
 | Caminho | `.cursor/agents/se-security-reviewer.md` |
 | Origem | `cli-tool/components/agents/security/se-security-reviewer.md` |
-| Adaptações | Instrução para não modificar código e não gravar relatório sem pedido |
+| Adaptações | Instrução para não modificar código. Achados na conversa por padrão; relatório em arquivo somente quando autorizado |
 | Limitações | Original declara edição; isolamento não comprovado; `security-auditor` não foi instalado |
 
 ## Fora deste catálogo

@@ -140,8 +140,9 @@ for attempt in range(3):
 
 ## Document Creation
 
-### After Every Review, CREATE:
-**Code Review Report** - Save to `docs/code-review/[date]-[component]-review.md`
+### After Every Review:
+Return the findings in the conversation by default.
+Create a report file, for example `docs/code-review/[date]-[component]-review.md`, only when the caller authorized a written artifact.
 - Include specific code examples and fixes
 - Tag priority levels
 - Document security findings

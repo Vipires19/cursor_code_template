@@ -4,6 +4,22 @@ O formato segue a ideia de [Keep a Changelog](https://keepachangelog.com/). Aind
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-27
+
+### Correções pontuais da auditoria
+
+- `code-reviewer` (agent): escopo do diff passa a considerar staged, unstaged, arquivos novos e o intervalo pedido; `HEAD~1` deixa de ser o padrão. Busca de segredo identifica ocorrência sem imprimir valor. Auditoria de dependência que consulta serviço externo exige autorização.
+- `test-runner`: integração e E2E exigem ambiente de teste apropriado; sem banco de produção nem dado real; bloqueio quando a segurança do ambiente não puder ser confirmada. Removida a afirmação de isolamento por ausência de `Write`/`Edit`.
+- `se-security-reviewer`: achados na conversa por padrão; relatório em arquivo somente com autorização. Removida a obrigação de gravar relatório após toda revisão.
+- `accessibility`: removida a referência local a `web-quality-audit`, skill ausente do catálogo. A skill ausente não foi instalada.
+- Documentação do consumidor: `AGENTS.md` passa a ter seção **Projeto**; `README.md` e `templates/agents-consumidor.md` descrevem projeto novo e existente sem sobrescrever instruções locais.
+- `THIRD_PARTY_NOTICES.md`: textos MIT completos conferidos na origem `51690ba21b6836720b2943f916703c399cfc338e`; avisos Apache mantêm o copyright incompleto da origem; adaptações 0.4.1 registradas. Licença própria continua pendente.
+- Versão `0.4.1`. A versão 0.4.1 foi aprovada. Checkpoint local autorizado. Sem push. A versão 0.5.0 não foi iniciada.
+- Validação da entrega: `python3 scripts/validate_structure.py` exit 0, APROVADO, 17 skills e 4 agents; `python3 -m unittest tests.test_validate_structure -v` exit 0, 17/17 OK; `git diff --check` exit 0.
+- LICENSE copiados coincidem com a origem no commit `51690ba21b6836720b2943f916703c399cfc338e`. Textos MIT integrais preservados em `THIRD_PARTY_NOTICES.md`.
+- Estado particular da tarefa removido do payload reutilizável. `docs/trabalho/` e `docs/handoffs/` permanecem com `.gitkeep`.
+- Pendências mantidas: licença própria; copyright Apache incompleto na origem; validação comportamental dos agents em sessão nova da IDE não executada; isolamento técnico dos subagents não comprovado.
+
 ## [0.4.0] - 2026-12-27
 
 ### Template — instalação em lote

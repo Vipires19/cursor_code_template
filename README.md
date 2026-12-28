@@ -22,13 +22,14 @@ O harness é agnóstico de tecnologia. Não instala dependência, scanner nem MC
 1. Copie este repositório para o diretório do projeto novo, ou use-o como template local.
 2. Crie um repositório Git próprio no destino, se ainda não existir.
 3. Leia `AGENTS.md` e `CATALOGO.md`.
-4. Preencha o contexto do projeto na seção **Projeto** de `AGENTS.md`, ou use `templates/agents-consumidor.md` se o consumidor já tiver instruções locais.
-5. Não copie `docs/trabalho/TAREFA_ATUAL.md` de outro projeto. Crie a tarefa só quando o trabalho for moderado, complexo ou de risco.
-6. Não trate `docs/AUDITORIA_*`, `docs/validacao/` nem o roadmap suspenso como contexto obrigatório.
+4. Preencha a seção **Projeto** de `AGENTS.md` com stack, restrições, comandos de teste e o que o agente não deve fazer.
+5. Se o destino já tiver instruções locais, mescle com `templates/agents-consumidor.md`: a política do framework fica no bloco **Cursor Code**; as instruções locais ficam em **Projeto**.
+6. Não copie `docs/trabalho/TAREFA_ATUAL.md` de outro projeto. Crie a tarefa só quando o trabalho for moderado, complexo ou de risco.
+7. Não trate `docs/AUDITORIA_*`, `docs/validacao/` nem o roadmap suspenso como contexto obrigatório.
 
 ## Configurar o contexto do projeto
 
-Registre stack, restrições, comandos de teste e o que o agente não deve fazer. Preserve regras locais. Não apague a seção de projeto ao atualizar o framework.
+Registre stack, restrições, comandos de teste e o que o agente não deve fazer na seção **Projeto** de `AGENTS.md`. Preserve regras locais. Não apague essa seção ao atualizar o framework.
 
 `docs/trabalho/` e `docs/handoffs/` começam vazios, salvo `.gitkeep`. Handoff é manual, via `session-handoff`.
 
@@ -54,9 +55,10 @@ O `.gitignore` já ignora esses arquivos.
 ## Incorporar em um projeto existente
 
 1. Copie `.agents/skills/`, `.cursor/agents/`, `templates/`, `CATALOGO.md` e `THIRD_PARTY_NOTICES.md`.
-2. Mescle `AGENTS.md` com `templates/agents-consumidor.md`. Não sobrescreva a seção **Projeto**.
-3. Não substitua rules, docs, tarefa atual, MCP local nem `.gitignore` do consumidor sem revisão.
-4. Rode `python3 scripts/validate_structure.py` só se o destino for este template. Em projeto consumidor, a validação estrutural do harness é opcional.
+2. Se o consumidor ainda não tiver `AGENTS.md`, copie o do template e preencha **Projeto**.
+3. Se o consumidor já tiver `AGENTS.md`, mescle com `templates/agents-consumidor.md`. Cole a política do framework em **Cursor Code** e mantenha as instruções particulares em **Projeto**. Não sobrescreva **Projeto**.
+4. Não substitua rules, docs, tarefa atual, MCP local nem `.gitignore` do consumidor sem revisão.
+5. Rode `python3 scripts/validate_structure.py` só se o destino for este template. Em projeto consumidor, a validação estrutural do harness é opcional.
 
 ## Atualizar componentes depois
 
