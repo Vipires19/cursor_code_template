@@ -4,6 +4,20 @@ O formato segue a ideia de [Keep a Changelog](https://keepachangelog.com/). Aind
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
+### Template — instalação em lote
+
+- Checkpoint local da Fase 3: `6e1e4d049c21fc511175ff8cca66e7f23e2f45f8`. Sem push.
+- Roadmap autoral suspenso. Skills de desenho autorais substituídas pelos originais `architecture`, `database-design` e `api-patterns`.
+- Núcleo mantido: `task-planning`, `quality-gate`, `session-handoff`.
+- Instaladas as skills originais aprovadas, com adaptações mínimas de compatibilidade. `observability-engineer` ficou pendente por licença.
+- Instalados os agents `architect-reviewer`, `code-reviewer`, `test-runner` e `se-security-reviewer` em `.cursor/agents/`.
+- Template: `README.md`, `CATALOGO.md`, `THIRD_PARTY_NOTICES.md`, `mcp.example.json` e `.env.example`.
+- Validador atualizado para o catálogo efetivo. Versão `0.4.0`. Licença própria continua pendente.
+- Verificação de descoberta em sessão nova do Grok Build: 16 skills automáticas do projeto reconhecidas nativamente em `.agents/skills/`; 4 subagents customizados disponíveis para delegação; nenhuma incompatibilidade de descoberta automática identificada; `session-handoff` permanece configurada para invocação manual.
+- Essa descoberta confirma o catálogo visível na IDE. Não comprova isolamento técnico dos subagents nem eficácia comportamental.
+
 ### Fase 3 — Arquitetura, banco de dados e API
 
 - Implementadas as skills `architecture`, `database-design` e `api-design` em `.agents/skills/<nome>/SKILL.md`.

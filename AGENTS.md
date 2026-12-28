@@ -12,6 +12,24 @@ Classifique a tarefa pela complexidade e pelo risco. O risco prevalece sobre o t
 
 Tarefa simples não exige `docs/trabalho/TAREFA_ATUAL.md`. Tarefa moderada, complexa, com risco médio ou alto, pausa, mais de uma sessão ou aprovação pendente registra o estado nesse arquivo.
 
+## Fluxo
+
+Tarefa simples segue o fluxo direto acima.
+
+Tarefa moderada, complexa ou de risco:
+
+1. Compreender os requisitos.
+2. Investigar o código existente.
+3. Propor alternativas e trade-offs quando houver decisão real.
+4. Pedir aprovação humana de decisão relevante, mudança de escopo, instalação ou ação destrutiva.
+5. Planejar de forma proporcional.
+6. Implementar com a skill pertinente.
+7. Testar e, se necessário, pedir revisão especializada.
+8. Apresentar evidências e limitações.
+9. Preservar continuidade do contexto.
+
+Não exija todos os especialistas em todas as tarefas.
+
 ## Autonomia e aprovação
 
 Aja dentro do escopo já autorizado. Não peça nova aprovação sem mudança de escopo ou de risco.
@@ -24,19 +42,17 @@ Recuperar o estado da tarefa não autoriza executar ação grave.
 
 Se existir `docs/trabalho/TAREFA_ATUAL.md`, leia esse arquivo no início da tarefa acompanhada e na retomada. Handoff, se houver, aponta para a tarefa e não autoriza execução.
 
-Não varra `docs/`. Não leia o README inteiro sem necessidade. Leia só o documento que a tarefa pedir.
+Não varra `docs/`. Não leia o README inteiro sem necessidade. Leia só o documento que a tarefa pedir. Relatórios históricos em `docs/` não são contexto obrigatório.
 
-## Skills e delegação
+## Skills e agents
 
-Carregue uma skill somente quando a tarefa pedir o procedimento dela e o arquivo existir em `.agents/skills/`. Não carregue skill por associação vaga. Se uma skill irrelevante for acionada, ignore o procedimento fora de escopo e siga a tarefa.
+Carregue uma skill somente quando a tarefa pedir o procedimento dela e o arquivo existir em `.agents/skills/`. Não carregue skill por associação vaga. Se uma skill irrelevante for acionada, ignore o procedimento fora de escopo e siga a tarefa. Acionamento automático e indicação explícita no prompt são ambos válidos. Verificação crítica não depende só do gatilho automático.
 
-Núcleo disponível: `task-planning`, `quality-gate`, `session-handoff`. Tarefa simples não carrega as três. Tarefa moderada ou complexa lê `task-planning` quando o plano for necessário. Quality gate crítico não depende só do gatilho automático. `session-handoff` é manual.
+Núcleo: `task-planning`, `quality-gate`, `session-handoff`. Tarefa simples não carrega as três. Tarefa moderada ou complexa lê `task-planning` quando o plano for necessário. Quality gate crítico não depende só do gatilho automático. `session-handoff` é manual.
 
-Skills de desenho disponíveis: `architecture`, `database-design`, `api-design`. Carregue só a pertinente. Não as carregue juntas por associação. Tarefa simples não as exige.
+Desenho: `architecture`, `database-design`, `api-patterns`, `postgres-best-practices`. Qualidade: `code-reviewer`, `systematic-debugging`, `python-testing-patterns`, `javascript-testing-patterns`. Segurança: `security-best-practices`, `vulnerability-scanner`, `security-threat-model`. Interface e desempenho: `frontend-design`, `accessibility`, `performance-profiling`. Carregue só a pertinente. Consulte `CATALOGO.md` para finalidade e limites.
 
-Verificação crítica — autorização, evidência de conclusão e aprovação — não depende só do acionamento automático de skill.
-
-Não delegue tarefa simples. Não trate subagent como isolado. Enquanto o isolamento não estiver comprovado e o uso não for autorizado, a revisão e a execução da suíte ficam no agente principal, com o procedimento pertinente quando ele existir.
+Agents em `.cursor/agents/`: `architect-reviewer`, `code-reviewer`, `test-runner`, `se-security-reviewer`. Use sob demanda, com escopo explícito e contexto pertinente. Não delegue tarefa simples. Não dispare delegações paralelas por padrão. Não trate subagent como isolado. O agente principal continua responsável pela implementação, pela suíte e pela conferência do diff. Frontmatter, `tools` e `allowed-tools` não garantem restrição técnica.
 
 ## Quality gate
 

@@ -94,11 +94,26 @@ A Fase 3 implementa `architecture`, `database-design` e `api-design`.
 
 G3 não foi realizado. A Fase 4 não foi iniciada.
 
+## 2026-12-27 — Curadoria definitiva e instalação em lote
+
+Origem: aprovação humana. O roadmap autoral anterior foi suspenso. A curadoria definitiva foi aprovada com os ajustes do pedido de instalação: agents sob demanda, preparação do template e avaliação pontual de componentes de stack.
+
+| Decisão | Estado |
+|---|---|
+| Checkpoint local da Fase 3 | realizado: `6e1e4d049c21fc511175ff8cca66e7f23e2f45f8` |
+| Núcleo autoral | mantido |
+| Skills de desenho autorais | substituídas pelos originais após o checkpoint |
+| Agents customizados | um por responsabilidade, em `.cursor/agents/` |
+| Isolamento de subagent | continua não comprovado; uso sob demanda |
+| `observability-engineer` | pendente por licença |
+| LangGraph, FastAPI, Next.js | não instalados neste lote |
+| Push e publicação | não autorizados |
+| Licença própria | continua pendente |
+
 ## Pendências que não viraram autorização
 
 - Publicação do repositório.
 - Decisão final da licença própria.
-- Uso padrão de subagents como revisão isolada.
+- Isolamento técnico de subagents.
 - Experimento C3.
-- Aceite humano da Fase 3.
-- Início da Fase 4.
+- Cópia de componentes com licença ainda incerta.

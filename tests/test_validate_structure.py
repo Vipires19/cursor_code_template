@@ -24,13 +24,34 @@ CATALOG_SKILLS = (
     "session-handoff",
     "architecture",
     "database-design",
-    "api-design",
+    "api-patterns",
+    "code-reviewer",
+    "systematic-debugging",
+    "python-testing-patterns",
+    "javascript-testing-patterns",
+    "security-best-practices",
+    "vulnerability-scanner",
+    "security-threat-model",
+    "frontend-design",
+    "accessibility",
+    "performance-profiling",
+    "postgres-best-practices",
 )
+
+CATALOG_AGENTS = (
+    "architect-reviewer",
+    "code-reviewer",
+    "test-runner",
+    "se-security-reviewer",
+)
+
+AUTHORED_SKILLS = frozenset({"task-planning", "quality-gate", "session-handoff"})
 
 FOUNDATION_FILES = (
     "AGENTS.md",
     "README.md",
     "CHANGELOG.md",
+    "CATALOGO.md",
     "THIRD_PARTY_NOTICES.md",
     ".cursor-code-version",
     ".gitignore",
@@ -51,8 +72,10 @@ FOUNDATION_FILES = (
     ".cursor/rules/.gitkeep",
 )
 
-REQUIRED_FILES = FOUNDATION_FILES + tuple(
-    f".agents/skills/{name}/SKILL.md" for name in CATALOG_SKILLS
+REQUIRED_FILES = (
+    FOUNDATION_FILES
+    + tuple(f".agents/skills/{name}/SKILL.md" for name in CATALOG_SKILLS)
+    + tuple(f".cursor/agents/{name}.md" for name in CATALOG_AGENTS)
 )
 
 FOUNDATION_DIRS = (
@@ -98,8 +121,8 @@ def skill_markdown(
     if disable_model_invocation:
         lines.append("disable-model-invocation: true")
         lines.append("user-invocable: true")
-    lines.append("metadata:")
     if include_origin:
+        lines.append("metadata:")
         lines.extend(
             [
                 "  origin-repo: fixture",
@@ -114,6 +137,17 @@ def skill_markdown(
     return "\n".join(lines)
 
 
+def agent_markdown(name: str, *, declared_name: str | None = None) -> str:
+    agent_name = declared_name if declared_name is not None else name
+    return (
+        "---\n"
+        f"name: {agent_name}\n"
+        f"description: Agent de fixture {agent_name}.\n"
+        "---\n\n"
+        "Do not modify code during review.\n"
+    )
+
+
 def build_valid_fixture(root: Path) -> None:
     for relative in REQUIRED_DIRS:
         (root / relative).mkdir(parents=True, exist_ok=True)
@@ -121,8 +155,9 @@ def build_valid_fixture(root: Path) -> None:
         "AGENTS.md": "# Cursor Code\n\nPolítica curta da fundação.\n",
         "README.md": "# Fixture\n",
         "CHANGELOG.md": "# Changelog\n",
+        "CATALOGO.md": "# Catálogo\n",
         "THIRD_PARTY_NOTICES.md": "# Avisos\n",
-        ".cursor-code-version": "0.3.0\n",
+        ".cursor-code-version": "0.4.0\n",
         ".gitignore": "*.pyc\n",
         "templates/tarefa-atual.md": "# Tarefa\n",
         "templates/handoff.md": "# Handoff\n",
@@ -139,28 +174,25 @@ def build_valid_fixture(root: Path) -> None:
         ".agents/skills/.gitkeep": "",
         ".cursor/agents/.gitkeep": "",
         ".cursor/rules/.gitkeep": "",
-        ".agents/skills/task-planning/SKILL.md": skill_markdown(
-            "task-planning", extra_body="Use `templates/tarefa-atual.md`."
-        ),
-        ".agents/skills/quality-gate/SKILL.md": skill_markdown(
-            "quality-gate", extra_body="Use `templates/quality-gate.md`."
-        ),
-        ".agents/skills/session-handoff/SKILL.md": skill_markdown(
-            "session-handoff",
-            disable_model_invocation=True,
-            extra_body="Use `templates/handoff.md` e `docs/trabalho/TAREFA_ATUAL.md`.",
-        ),
-        ".agents/skills/architecture/SKILL.md": skill_markdown(
-            "architecture", extra_body="Use `templates/adr.md`."
-        ),
-        ".agents/skills/database-design/SKILL.md": skill_markdown(
-            "database-design", extra_body="Modele schema sem default de vendor."
-        ),
-        ".agents/skills/api-design/SKILL.md": skill_markdown(
-            "api-design", extra_body="Descreva o contrato."
-        ),
         "docs/trabalho/TAREFA_ATUAL.md": "# Tarefa atual\n",
     }
+    for name in CATALOG_SKILLS:
+        contents[f".agents/skills/{name}/SKILL.md"] = skill_markdown(
+            name,
+            disable_model_invocation=(name == "session-handoff"),
+            include_origin=(name in AUTHORED_SKILLS),
+            extra_body=(
+                "Use `templates/tarefa-atual.md`."
+                if name == "task-planning"
+                else "Use `templates/handoff.md` e `docs/trabalho/TAREFA_ATUAL.md`."
+                if name == "session-handoff"
+                else "Use `templates/quality-gate.md`."
+                if name == "quality-gate"
+                else "Conteúdo de fixture."
+            ),
+        )
+    for name in CATALOG_AGENTS:
+        contents[f".cursor/agents/{name}.md"] = agent_markdown(name)
     for relative, content in contents.items():
         write_file(root, relative, content)
 
@@ -216,7 +248,7 @@ class ValidateStructureTests(unittest.TestCase):
         self.assertIn("REPROVADO", result.stdout)
         self.assertIn("docs/handoffs", result.stdout)
 
-    def test_empty_catalog_is_rejected_in_phase_3(self) -> None:
+    def test_empty_catalog_is_rejected(self) -> None:
         for name in CATALOG_SKILLS:
             shutil.rmtree(self.root / ".agents" / "skills" / name)
         result = run_validator(self.root)
@@ -242,11 +274,11 @@ class ValidateStructureTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("quality-gate", result.stdout)
 
-    def test_missing_phase_3_skill_exits_nonzero(self) -> None:
-        shutil.rmtree(self.root / ".agents" / "skills" / "api-design")
+    def test_missing_api_patterns_exits_nonzero(self) -> None:
+        shutil.rmtree(self.root / ".agents" / "skills" / "api-patterns")
         result = run_validator(self.root)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("api-design", result.stdout)
+        self.assertIn("api-patterns", result.stdout)
 
     def test_missing_skill_md_exits_nonzero(self) -> None:
         (self.root / ".agents" / "skills" / "task-planning" / "SKILL.md").unlink()
@@ -268,7 +300,7 @@ class ValidateStructureTests(unittest.TestCase):
         write_file(
             self.root,
             ".agents/skills/architecture/SKILL.md",
-            skill_markdown("architecture", declared_name="architect"),
+            skill_markdown("architecture", declared_name="architect", include_origin=False),
         )
         result = run_validator(self.root)
         self.assertNotEqual(result.returncode, 0)
@@ -280,6 +312,7 @@ class ValidateStructureTests(unittest.TestCase):
             ".agents/skills/database-design/SKILL.md",
             skill_markdown(
                 "database-design",
+                include_origin=False,
                 extra_body="Leia `references/arquivo-inexistente.md`.",
             ),
         )
@@ -292,11 +325,11 @@ class ValidateStructureTests(unittest.TestCase):
         write_file(
             self.root,
             ".agents/skills/code-review/SKILL.md",
-            skill_markdown("code-review"),
+            skill_markdown("code-review", include_origin=False),
         )
         result = run_validator(self.root)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("fora do escopo", result.stdout)
+        self.assertIn("fora do", result.stdout)
 
     def test_missing_origin_metadata_exits_nonzero(self) -> None:
         write_file(
@@ -312,11 +345,26 @@ class ValidateStructureTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("metadata de origem ausente", result.stdout)
 
-    def test_phase_2_core_skill_still_required(self) -> None:
+    def test_core_skill_still_required(self) -> None:
         shutil.rmtree(self.root / ".agents" / "skills" / "session-handoff")
         result = run_validator(self.root)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("session-handoff", result.stdout)
+
+    def test_missing_agent_exits_nonzero(self) -> None:
+        (self.root / ".cursor" / "agents" / "test-runner.md").unlink()
+        result = run_validator(self.root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("test-runner", result.stdout)
+
+    def test_adopted_skill_without_origin_metadata_is_accepted(self) -> None:
+        write_file(
+            self.root,
+            ".agents/skills/architecture/SKILL.md",
+            skill_markdown("architecture", include_origin=False),
+        )
+        result = run_validator(self.root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == "__main__":

@@ -6,44 +6,29 @@ A ausência de `LICENSE` individual ou de campo `license` no frontmatter **não*
 
 A licença própria deste repositório permanece pendente. MIT é candidata, não decisão publicada. Este arquivo não concede licença e não atribui MIT às contribuições autorais do Cursor Code.
 
-As skills do núcleo não declaram `license: MIT` no frontmatter. A licença MIT registrada abaixo vale para o material externo reaproveitado. As obrigações de atribuição desses terceiros permanecem. A licença própria de cada skill permanece pendente.
-
-## Classificação
-
-| Classe | Significado |
-|---|---|
-| Autoral | Texto original do Cursor Code |
-| Adotado | Componente externo incorporado com alteração mínima |
-| Adaptado | Componente externo reescrito para o layout e os contratos da V1 |
-| Consolidado | Combinação de fontes, com texto original de integração |
-
 ## Licença geral do repositório de referência
 
-Repositório: `/home/vipires/projetos/claude-code-templates`  
+Repositório: `claude-code-templates`  
 Commit: `51690ba21b6836720b2943f916703c399cfc338e`  
 Licença geral: MIT  
 Copyright (c) 2025 Daniel (San) Ávila
 
 O aviso MIT e o copyright acima aplicam-se ao material desse repositório quando a procedência for essa. Pastas sem `LICENSE` próprio continuam sujeitas a essa verificação; a ausência de arquivo individual não autoriza tratar o texto como domínio público.
 
-## Fase 1 — Fundação
+```
+MIT License
 
-Nenhum componente externo foi incorporado nesta fase.
+Copyright (c) 2025 Daniel (San) Ávila
+```
+
+## Componentes autorais ou consolidados
 
 | Componente | Classe | Origem | Licença | Observação |
 |---|---|---|---|---|
-| `AGENTS.md` | Autoral | Cursor Code | pendente | Política always-on original |
-| templates | Autoral | Cursor Code | pendente | Contratos originais |
-| `scripts/validate_structure.py` | Autoral | Cursor Code | pendente | Validador estrutural original |
-| `tests/` | Autoral | Cursor Code | pendente | Testes da fundação |
-
-## Fase 2 — Núcleo operacional
-
-| Componente | Classe | Origem | Caminhos no commit `51690ba2` | Licença | Observação |
-|---|---|---|---|---|---|
-| `task-planning` | Consolidado | `concise-planning`; `planning-with-files`; `ai-maestro/planning`; `requirements-clarity`; contribuição pontual de `brainstorming` | `cli-tool/components/skills/productivity/concise-planning/SKILL.md`; `cli-tool/components/skills/productivity/planning-with-files/`; `cli-tool/components/skills/ai-maestro/planning/SKILL.md`; `cli-tool/components/skills/productivity/requirements-clarity/SKILL.md`; `cli-tool/components/skills/development/brainstorming/` | Origem: MIT geral; `brainstorming` MIT, Copyright (c) 2025 Jesse Vincent. Skill V1: licença própria pendente | Sem hooks, scripts, score 0–100 ou PRD paralelo. Procedimentos preservados e reescritos para um único arquivo de tarefa. Texto de integração é autoral. |
-| `quality-gate` | Consolidado | `verification-before-completion`; `lint-and-validate`; `test-detect` | `cli-tool/components/skills/development/verification-before-completion/SKILL.md`; `cli-tool/components/skills/development/lint-and-validate/`; `cli-tool/components/skills/development/test-detect/SKILL.md` | Origem: MIT geral; pastas sem `LICENSE` próprio. Skill V1: licença própria pendente | Cópia literal substancial de `lint-and-validate` e `test-detect` não foi feita. Política de estados e P0–P3 é original da V1. Sem `--fix` e sem `npx` instalador. |
-| `session-handoff` | Adaptado | `session-handoff` | `cli-tool/components/skills/enterprise-communication/session-handoff/` | Origem: MIT geral; pasta sem `LICENSE` próprio. Skill V1: licença própria pendente | Modos criar/retomar, checklist e recusa de segredo preservados. Scripts, evals e `.claude/handoffs/` não entram. Invocação manual e ponteiro para a tarefa são autorais. |
+| `AGENTS.md`, templates, validador, testes, `CATALOGO.md`, `README.md` | Autoral | Cursor Code | pendente | Texto de integração do template |
+| `task-planning` | Consolidado | `concise-planning`; `planning-with-files`; `ai-maestro/planning`; `requirements-clarity`; contribuição pontual de `brainstorming` | Origem MIT; `brainstorming` MIT, Copyright (c) 2025 Jesse Vincent. Skill: licença própria pendente | Versão atual mantida |
+| `quality-gate` | Consolidado | `verification-before-completion`; `lint-and-validate`; `test-detect` | Origem MIT. Skill: licença própria pendente | Versão atual mantida |
+| `session-handoff` | Adaptado | `session-handoff` | Origem MIT. Skill: licença própria pendente | Versão atual mantida |
 
 ### Aviso MIT — brainstorming
 
@@ -53,33 +38,59 @@ MIT License
 Copyright (c) 2025 Jesse Vincent
 ```
 
-A contribuição usada em `task-planning` limita-se ao procedimento de ler o repositório antes de perguntar. O texto da skill V1 não reproduz o `SKILL.md` original.
+## Skills instaladas a partir do original
 
-### Aviso MIT — repositório de referência
+| Componente | Classe | Caminho no commit `51690ba2` | Licença | Cópia |
+|---|---|---|---|---|
+| `architecture` | Adotado | `cli-tool/components/skills/development/architecture/` | MIT geral; pasta sem `LICENSE` próprio | Integral |
+| `database-design` | Adotado com exclusão | `cli-tool/components/skills/development/database-design/` | MIT geral; pasta sem `LICENSE` próprio | Sem `scripts/schema_validator.py` |
+| `api-patterns` | Adaptado mínimo | `cli-tool/components/skills/development/api-patterns/` | MIT geral; pasta sem `LICENSE` próprio | Sem `scripts/api_validator.py`; seção de script removida; `security-testing.md` marcado como mapa de desenho |
+| `code-reviewer` | Adotado | `cli-tool/components/skills/development/code-reviewer/` | MIT no frontmatter | Integral |
+| `systematic-debugging` | Adaptado mínimo | `cli-tool/components/skills/development/systematic-debugging/` | MIT, Copyright (c) 2025 Jesse Vincent; `LICENSE` copiado | Caminho do exemplo atualizado para `.agents/skills/` |
+| `python-testing-patterns` | Adotado | `cli-tool/components/skills/development/python-testing-patterns/` | MIT geral alegado; pasta comunitária sem `LICENSE` próprio | Integral |
+| `javascript-testing-patterns` | Adotado | `cli-tool/components/skills/development/javascript-testing-patterns/` | MIT geral alegado; pasta comunitária sem `LICENSE` próprio | Integral |
+| `security-best-practices` | Adotado | `cli-tool/components/skills/security/security-best-practices/` | Apache-2.0; `LICENSE.txt` copiado; autor openai; copyright do apêndice incompleto | Integral |
+| `vulnerability-scanner` | Adotado | `cli-tool/components/skills/security/vulnerability-scanner/` | MIT geral alegado; pasta sem `LICENSE` próprio | Integral |
+| `security-threat-model` | Adotado | `cli-tool/components/skills/security/security-threat-model/` | Apache-2.0; `LICENSE.txt` copiado; copyright do apêndice incompleto | Integral |
+| `frontend-design` | Adotado | `cli-tool/components/skills/creative-design/frontend-design/` | Apache-2.0; `LICENSE.txt` copiado; copyright do apêndice incompleto | Integral |
+| `accessibility` | Adaptado mínimo | `cli-tool/components/skills/development/accessibility/` | MIT; autor web-quality-skills | Sem `npx lighthouse` e sem `npm install -g` |
+| `performance-profiling` | Adaptado mínimo | `cli-tool/components/skills/development/performance-profiling/` | MIT geral | Sem `scripts/lighthouse_audit.py` |
+| `postgres-best-practices` | Adaptado mínimo | `cli-tool/components/skills/development/postgres-best-practices/` | MIT no frontmatter; autor supabase; pasta sem `LICENSE` próprio | Sem o `AGENTS.md` compilado |
+
+### Aviso MIT — systematic-debugging
 
 ```
 MIT License
 
-Copyright (c) 2025 Daniel (San) Ávila
+Copyright (c) 2025 Jesse Vincent
 ```
 
-## Fase 3 — Arquitetura, banco de dados e API
+Os textos Apache-2.0 integrais estão em:
 
-| Componente | Classe | Origem | Caminhos no commit `51690ba2` | Licença | Observação |
-|---|---|---|---|---|---|
-| `architecture` | Consolidado | `architecture`; critério de ADR de `architecture-decision-records` | `cli-tool/components/skills/development/architecture/`; `cli-tool/components/skills/development/architecture-decision-records/SKILL.md` | Origem: MIT geral; pastas sem `LICENSE` próprio. Skill V1: licença própria pendente | Leitura seletiva, simplicidade, trade-off e critério de ADR preservados. `allowed-tools` Claude, cinco templates longos e `docs/architecture/` não entram. Texto de integração é autoral. |
-| `database-design` | Adaptado | `database-design` | `cli-tool/components/skills/development/database-design/` | Origem: MIT geral; pasta sem `LICENSE` próprio. Skill V1: licença própria pendente | Schema, índice de desenho, migration expand/contract e recusa de default PostgreSQL preservados. `scripts/schema_validator.py` e `optimization.md` não entram. Independência de SQLAlchemy/Alembic é autoral. |
-| `api-design` | Adaptado | `api-patterns` | `cli-tool/components/skills/development/api-patterns/` | Origem: MIT geral; pasta sem `LICENSE` próprio. Skill V1: licença própria pendente | Mapa seletivo de estilo, contrato, erro, paginação, versão e auth preservado. `scripts/api_validator.py` não entra. `security-testing.md` virou critério de desenho, sem teste ofensivo. Nome `api-design` é o da V1. |
+- `.agents/skills/security-best-practices/LICENSE.txt`
+- `.agents/skills/security-threat-model/LICENSE.txt`
+- `.agents/skills/frontend-design/LICENSE.txt`
 
-## Componentes previstos, ainda não incorporados
+## Agents instalados
 
-As demais 11 skills e os 4 subagents da V1 ainda não existem neste repositório. Quando forem implementados, cada um entra nesta tabela com classe, origem, commit, caminhos e obrigações.
+| Componente | Classe | Caminho no commit `51690ba2` | Licença | Adaptação |
+|---|---|---|---|---|
+| `architect-reviewer` | Adaptado mínimo | `cli-tool/components/agents/development-tools/architect-reviewer.md` | MIT geral | Instrução de não modificar artefatos na revisão |
+| `code-reviewer` | Adaptado mínimo | `cli-tool/components/agents/development-tools/code-reviewer.md` | MIT geral | Instrução de não modificar código; `AGENTS.md` quando `CLAUDE.md` faltar |
+| `test-runner` | Adaptado mínimo | `cli-tool/components/agents/development-team/test-runner.md` | MIT geral | Removido `model: sonnet`; sem edição e sem instalação de dependência |
+| `se-security-reviewer` | Adaptado mínimo | `cli-tool/components/agents/security/se-security-reviewer.md` | MIT geral | Sem modificação de código; sem gravar relatório sem pedido |
 
-Pendências que bloqueiam cópia literal, até nova verificação:
+## Componentes não instalados
 
-- `owasp-security` sem `LICENSE` na pasta;
-- `k6-load-testing` sem `license`;
-- `observability-engineer` sem `license` no frontmatter;
-- Apache-2.0 de `frontend-design` sem copyright preenchido;
-- texto CC-BY de `ui-ux-designer` não entra;
-- Superpowers: preservar MIT e crédito de Jesse Vincent se houver trecho.
+| Componente | Motivo |
+|---|---|
+| `observability-engineer` | Sem `license` no frontmatter e sem `LICENSE` na pasta; origem comunitária |
+| `langgraph` | Metadata declara Apache-2.0; pasta sem `LICENSE` |
+| `fastapi-pro` | Origem comunitária; sem `LICENSE` na pasta; referência interna a playbook ausente no original |
+| `nextjs-app-router-patterns` | Origem comunitária; sem `LICENSE` na pasta |
+| `security-auditor` | Não selecionado; auditoria ampla de compliance |
+| `owasp-security` | Sem `LICENSE` na pasta |
+| `k6-load-testing` | Sem `license` |
+| `ui-ux-designer` | CC-BY-4.0; texto não reutilizado |
+
+As versões autorais da Fase 3 de `architecture`, `database-design` e `api-design` foram preservadas no checkpoint `6e1e4d049c21fc511175ff8cca66e7f23e2f45f8` e substituídas pelos originais neste lote.
